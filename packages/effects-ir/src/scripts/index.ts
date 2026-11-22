@@ -224,6 +224,7 @@ import * as SP01_056 from './SP01-056';
 import * as SP01_060 from './SP01-060';
 import * as SP01_044 from './SP01-044';
 import * as SP01_046 from './SP01-046';
+import * as SP01_047 from './SP01-047';
 import * as SP01_063 from './SP01-063';
 import * as SP01_059 from './SP01-059';
 import * as SP01_040 from './SP01-040';
@@ -446,6 +447,7 @@ export const CARD_SCRIPTS: Readonly<Record<string, AnyCardScript>> = {
   'SP01-043': SP01_043.script,
   'SP01-044': SP01_044.script,
   'SP01-046': SP01_046.script,
+  'SP01-047': SP01_047.script,
   'SP01-048': SP01_048.script,
   'SP01-049': SP01_049.script,
   'SP01-050': SP01_050.script,
