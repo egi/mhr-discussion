@@ -305,6 +305,7 @@ export const EffectOpSchema = z.discriminatedUnion('kind', [
     target: EffectTargetSchema,
     duration: DurationSchema,
   }),
+  // `target` is the chosen attached card; the recipient is always the host card carrying the op.
   z.strictObject({
     kind: z.literal('copy-attached-effects'),
     target: EffectTargetSchema,

@@ -15,6 +15,12 @@
  *
  * The list of kinds is append-only. A new kind is a new member here, a new wire tag in the share
  * codec and a schema version, never a change to an existing member.
+ *
+ * The `copied-effect` member and the `'copy'` effect-used tag exist as types only: they record the
+ * Knull copy of an attached card's effect (USER-DECISION 2026-11-22, discussions 38 and 60, A-10;
+ * Comprehensive Rules v1.03 defines no copying). Their wire form (a schema version and the append
+ * of `'copied-effect'` to `TURN_EFFECT_KINDS`) is added in the codec step, so the array below does
+ * not list it yet.
  */
 
 /**
@@ -52,9 +58,10 @@ export type TurnEffectKind = (typeof TURN_EFFECT_KINDS)[number];
 /**
  * Which of a card's once-per-turn effects an `effect-used` entry records. Absent is the card's
  * primary (scripted, or plain [BLOCK] holder) effect; 'block' is the [BLOCK] retarget used on a
- * card whose scripted COUNTER effect is a different one.
+ * card whose scripted COUNTER effect is a different one; 'copy' is the effect the card copied from
+ * one of its attached cards (its own once-per-turn slot).
  */
-export type EffectUsedTag = 'block';
+export type EffectUsedTag = 'block' | 'copy';
 
 /** One effect that lasts until the end of the turn. */
 export type TurnEffect =
@@ -77,6 +84,12 @@ export type TurnEffect =
   | { readonly kind: 'battle-base-moved'; readonly iid: number }
   /** The card `iid` was placed onto the FIELD this turn (303.2.a.3.1.3.3). */
   | { readonly kind: 'placed-this-turn'; readonly iid: number }
+  /**
+   * The host card `iid` (a Knull) has copied the effect of its attached card `from` for the turn
+   * (USER-DECISION 2026-11-22, discussions 38 and 60). Ends with the turn, or when either card
+   * leaves the FIELD.
+   */
+  | { readonly kind: 'copied-effect'; readonly iid: number; readonly from: number }
   /**
    * A restriction that names no card, only a Lv and a direction: every Character of the seat that
    * holds the record whose Lv matches is forbidden the named restriction, including Characters that

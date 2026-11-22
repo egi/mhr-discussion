@@ -454,7 +454,10 @@ export function grantSecondChanceAttack(target: EffectTarget): EffectOp {
   return { kind: 'grant-second-chance-attack', target, duration: 'this-turn' };
 }
 
-/** The target gets the effects of one of its attached cards this turn. */
+/**
+ * The host card carrying this op gets the effects of one of its attached cards this turn. `target`
+ * is the chosen attached card; the recipient is always the host.
+ */
 export function copyAttachedEffects(target: EffectTarget): EffectOp {
   return { kind: 'copy-attached-effects', target, duration: 'this-turn' };
 }

@@ -755,7 +755,12 @@ export type EffectOp =
       readonly target: EffectTarget;
       readonly duration: 'this-turn';
     }
-  /** The target gets the effects of one of its attached cards this turn. */
+  /**
+   * The host card carrying this op gets the effects of one of its attached cards this turn
+   * ("This card gets the effects of 1 of its attached cards"). `target` is the CHOSEN ATTACHED
+   * CARD (a `selected` target built by `selectAttachedTo('source', 'self', ANY_CARD)`); the
+   * recipient is always the host card, never `target`.
+   */
   | {
       readonly kind: 'copy-attached-effects';
       readonly target: EffectTarget;
