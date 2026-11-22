@@ -16,11 +16,9 @@
  * The list of kinds is append-only. A new kind is a new member here, a new wire tag in the share
  * codec and a schema version, never a change to an existing member.
  *
- * The `copied-effect` member and the `'copy'` effect-used tag exist as types only: they record the
- * Knull copy of an attached card's effect (USER-DECISION 2026-11-22, discussions 38 and 60, A-10;
- * Comprehensive Rules v1.03 defines no copying). Their wire form (a schema version and the append
- * of `'copied-effect'` to `TURN_EFFECT_KINDS`) is added in the codec step, so the array below does
- * not list it yet.
+ * The `copied-effect` member and the `'copy'` effect-used tag record the Knull copy of an attached
+ * card's effect (USER-DECISION 2026-11-22, discussions 38 and 60, A-10 and A-11; Comprehensive Rules
+ * v1.03 defines no copying). Both are written only by share schema 16 and later.
  */
 
 /**
@@ -52,6 +50,7 @@ export const TURN_EFFECT_KINDS = [
   'battle-base-moved',
   'placed-this-turn',
   'restriction-limit',
+  'copied-effect',
 ] as const;
 export type TurnEffectKind = (typeof TURN_EFFECT_KINDS)[number];
 
