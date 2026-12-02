@@ -77,9 +77,11 @@ export const DiagnosticCodeSchema = z.enum([
   /** A Counter Step action was offered while no Counter Step is in the required state. The
    * diagnostic's params carry `reason`: 'no-battle' | 'not-open' | 'still-open'. */
   'COUNTER_STEP_STATE',
+  /** An Activated Effect whose root condition is not met was activated: nothing can be resolved (304.2.b). */
+  'ACTIVATION_CONDITION_UNMET',
 ]);
 
-/** One of the nineteen stable codes above. */
+/** One of the twenty-one stable codes above. */
 export type DiagnosticCode = z.infer<typeof DiagnosticCodeSchema>;
 
 /**

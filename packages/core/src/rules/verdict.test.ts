@@ -118,9 +118,10 @@ describe('the diagnostic vocabulary', () => {
    * two codes are swapped, and a swap is precisely the change that silently
    * re-points a translation at the wrong message.
    */
-  it('is exactly the twenty stable codes', () => {
+  it('is exactly the twenty-one stable codes', () => {
     const expected = [
       'ACTION_LIMIT_REACHED',
+      'ACTIVATION_CONDITION_UNMET',
       'BATTLE_LOCKED',
       'CALL_COST_INSUFFICIENT',
       'CARD_PLACED_THIS_TURN',
@@ -142,7 +143,7 @@ describe('the diagnostic vocabulary', () => {
       'ZONE_OCCUPIED',
     ];
 
-    expect(expected).toHaveLength(20);
+    expect(expected).toHaveLength(21);
     expect([...DiagnosticCodeSchema.options].sort()).toEqual(expected);
   });
 });
