@@ -11,8 +11,8 @@
  * Archenemy character from the HAND onto the BATTLE. No mirrored card lists Archenemy among its
  * traits; the Archenemy cards carry it in their names (「Spider-Archenemy」...), so the filter reads the
  * name. The lane comes from the invocation's
- * placement choice. The ONCE PER TURN Condition is
- * carried by the `oncePerTurn` marker on the IR and enforced by the engine. The basis is the card's
+ * placement choice. The activation is tagged activate-counter in the BACK, and the ONCE PER TURN
+ * Condition is carried by the `oncePerTurn` marker on the IR and enforced by the engine. The basis is the card's
  * own printed Condition: 201.10.f.3 says a COUNTER Activated Effect may carry additional
  * Conditions.
  */
@@ -29,6 +29,7 @@ import {
   select,
   sequence,
   step,
+  trigger,
 } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
@@ -65,7 +66,7 @@ export function script(): EffectIR {
         ),
       ),
     ),
-    undefined,
+    trigger('activate-counter', 'BACK'),
     { oncePerTurn: true },
   );
 }

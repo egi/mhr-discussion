@@ -9,7 +9,8 @@
  *
  * UNIQUE is an ability keyword, not an effect, so the script is the COUNTER·ACTI line only. It
  * retreats one Human character from the player's field and, only if that happened, draws one
- * card. The once-per-turn limit is a use limit, not part of the IR.
+ * card. The activation is tagged activate-counter in the BASE, once per turn (201.10.f.3), so the
+ * engine offers it from the BASE and refuses a second use in the same turn.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
@@ -22,6 +23,7 @@ import {
   select,
   sequence,
   step,
+  trigger,
 } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
@@ -50,5 +52,7 @@ export function script(): EffectIR {
       step(retreat(select('self', 'FIELD', characters({ feature: 'Human' })))),
       ifDone(draw('self', 1)),
     ),
+    trigger('activate-counter', 'BASE'),
+    { oncePerTurn: true },
   );
 }
