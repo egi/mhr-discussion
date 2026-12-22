@@ -12,7 +12,12 @@
  * bottom of the DECK. The field placement names no lane, so that branch takes the player's
  * placement (a free lane or the BASE) and, without one, answers EFFECT_UNEXECUTABLE and
  * changes nothing. The activation is tagged activate-counter in the BACK, once per turn
- * (201.10.f.3); with the If-condition unmet the engine still offers it, tagged refused.
+ * (201.10.f.3).
+ *
+ * With the If-condition unmet the activation is still usable when the otherwise branch has a
+ * RETREAT character to move. With no such character nothing can be resolved, so the engine
+ * lists it refused (304.2.b). That refusal is a reading that rests on discussion 24
+ * (HEAD-JUDGE principle: do as much as you can) and discussion 25 (HEAD-JUDGE, provisional).
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
