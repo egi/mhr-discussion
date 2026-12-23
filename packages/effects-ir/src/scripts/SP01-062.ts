@@ -8,18 +8,25 @@
  *   HAND. If you do, you draw 1 card and you may place 1 of your characters with LvX and no
  *   effects from HAND onto your BATTLE. X is the Lv value of the character pruned by this effect.
  *
- * The Human is pruned from the HAND first. Only if that was done do the two results run; they are
- * independent parts of one "If you do" (Reading B nested shape, `always` inner steps), so an empty
- * deck does not stop the placement (304.1.d, discussions 09 and 10; discussion 10 is ESCALATE-OPEN,
- * the nesting is the engine's default reading, tier: user decision below a head-judge ruling). The
- * character to place is optional and offered only when it has no effects (`noEffects`, a printed
- * text fact) and its Lv equals the Lv of the pruned card (`lvBy` exact `pruned-lv-total`). With no
- * such character in HAND the outcome stays ok after the prune and the draw. The lane comes from the
- * invocation's placement choice. Whether X reads the pruned card's Lv at the time of the prune or
- * its printed Lv is an open point (community discussion 34, ESCALATE-OPEN): the engine reads the
- * Lv it had when pruned and that is the current engine reading, not a settled one. The script
- * carries no trigger tag because it places a card onto the BATTLE (a relocate to BATTLE is run only
- * from a named activation). ONCE PER TURN is the `oncePerTurn` marker on the IR.
+ * One effect clause (UNIQUE is a rule keyword, not an effect):
+ *
+ *   0  ACTI BASE, ONCE PER TURN  (activate, BASE)
+ *
+ * One Human character of the HAND is pruned. If that was done, the player draws one card and may
+ * place one character with LvX and no effects from the HAND onto the BATTLE. Those two are
+ * independent parts of one "If you do", so an empty DECK does not stop the placement (304.1.d). The
+ * card just drawn can be the one that is placed. The player names the BATTLE area when more than one
+ * is empty. With no such character in the HAND the prune and the draw still stand.
+ *
+ * "No effects" is a printed text fact (`noEffects`). X is matched exactly (`pruned-lv-total`).
+ *
+ * OPEN-RULING 34, tier: ESCALATE-OPEN: does X read the Lv the character had when it was pruned, or
+ * its printed Lv? The engine reads the Lv it had when pruned.
+ *
+ * "If you do" needs the earlier text done in full: Reading B, USER-DECISION 2026-11-04 (discussion
+ * 10 item 3), on the inference that the phrase is [After doing so] (301.38.a). The head judge has
+ * not ruled the phrase, and discussion 10 is still listed ESCALATE-OPEN, so the clause stays
+ * provisional.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
@@ -34,6 +41,7 @@ import {
   select,
   sequence,
   step,
+  trigger,
 } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
@@ -51,7 +59,10 @@ export const RULE_DECLARATION = declareRules({
     { key: asRuleKey('304.1.d'), reviewedHash: '7986869359ce' }, // resolve to greatest extent
   ],
   rulings: [
+    // 09: RESOLVED (rulebook 304.1 plus head-judge rulings).
     { discussion: '09', rule: asRuleKey('304.1.d') },
+    // 10: ESCALATE-OPEN on the board; item 3 ("If you do") is Reading B by USER-DECISION
+    // 2026-11-04: the next step runs only if the earlier one was done in full (301.38.a).
     { discussion: '10', rule: asRuleKey('304.1.d') },
   ],
 });
@@ -80,7 +91,7 @@ export function script(): EffectIR {
         ),
       ),
     ),
-    undefined,
+    trigger('activate', 'BASE'),
     { oncePerTurn: true },
   );
 }
