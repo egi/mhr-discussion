@@ -108,6 +108,14 @@ const TAGGED: Readonly<Record<string, Tag | readonly Tag[]>> = {
   "BP01-018": { event: "enters-field-by-call", area: "FIELD" },
   "BP01-020": { event: "enters-field-by-call", area: "FIELD" },
   "BP01-014": { event: "enters-field-by-call", area: "FIELD" },
+  "BP01-021": { event: "enters-field-by-call", area: "FIELD" },
+  "BP01-026": { event: "enters-retreat-by-call", area: "RETREAT" },
+  "BP01-034": { event: "enters-field-by-call", area: "FIELD" },
+  "BP01-042": { event: "enters-field-by-call", area: "FIELD" },
+  "BP01-065": { event: "enters-retreat-by-losing-fight", area: "RETREAT" },
+  "BP01-111": { event: "enters-retreat-from-field", area: "RETREAT" },
+  "SD01-018": { event: "enters-retreat-by-call", area: "RETREAT" },
+  "SD04-015": { event: "enters-retreat-from-field", area: "RETREAT" },
   "BP01-022": { event: "enters-field-by-call", area: "FIELD" },
   "BP01-023": { event: "activate-counter", area: "FIELD" },
   "BP01-028": { event: "activate", area: "HAND" },
@@ -453,7 +461,7 @@ describe("trigger tags", () => {
   it("tags exactly the pinned scripts, with the pinned event and area", () => {
     const taggedKeys = [...new Set(tagged.map(([key]) => key))].sort();
     expect(taggedKeys).toEqual(Object.keys(TAGGED).sort());
-    expect(tagged).toHaveLength(208);
+    expect(tagged).toHaveLength(216);
     for (const [key, i, ir] of tagged) {
       const want = TAGGED[key];
       expect(ir.trigger).toEqual(Array.isArray(want) ? want[i] : want);
