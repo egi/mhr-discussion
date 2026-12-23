@@ -280,3 +280,23 @@ describe('selectTop and selectBottom', () => {
     expect('random' in selectTop('self')).toBe(false);
   });
 });
+
+describe('the per-turn limit options of effect()', () => {
+  const op = draw('self', 1);
+
+  it('leaves both keys out when they are not given', () => {
+    const plain = effect(card.cardNo, op, undefined, { oncePerTurn: true });
+    expect('usesPerTurn' in plain).toBe(false);
+    expect('useSlot' in plain).toBe(false);
+    expect(JSON.stringify(plain)).not.toMatch(/usesPerTurn|useSlot/);
+  });
+
+  it('carries them when given, and the result parses', () => {
+    const twice = effect(card.cardNo, op, undefined, { oncePerTurn: true, usesPerTurn: 2 });
+    expect(twice).toMatchObject({ oncePerTurn: true, usesPerTurn: 2 });
+    expect(EffectIRSchema.safeParse(twice).success).toBe(true);
+    const second = effect(card.cardNo, op, undefined, { oncePerTurn: true, useSlot: 'second' });
+    expect(second).toMatchObject({ oncePerTurn: true, useSlot: 'second' });
+    expect(EffectIRSchema.safeParse(second).success).toBe(true);
+  });
+});

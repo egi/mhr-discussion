@@ -58,9 +58,11 @@ export type TurnEffectKind = (typeof TURN_EFFECT_KINDS)[number];
  * Which of a card's once-per-turn effects an `effect-used` entry records. Absent is the card's
  * primary (scripted, or plain [BLOCK] holder) effect; 'block' is the [BLOCK] retarget used on a
  * card whose scripted COUNTER effect is a different one; 'copy' is the effect the card copied from
- * one of its attached cards (its own once-per-turn slot).
+ * one of its attached cards (its own once-per-turn slot); 'second' is the second use of a TWICE PER
+ * TURN effect, or the use of a card's second limited clause; 'copy-second' is the same for a copied
+ * effect.
  */
-export type EffectUsedTag = 'block' | 'copy';
+export type EffectUsedTag = 'block' | 'copy' | 'second' | 'copy-second';
 
 /** One effect that lasts until the end of the turn. */
 export type TurnEffect =

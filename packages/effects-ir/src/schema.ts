@@ -75,6 +75,7 @@ export const EffectFilterSchema = z.strictObject({
   notAttackedThisTurn: z.boolean().optional(),
   rMin: z.number().int().nonnegative().optional(),
   anyOf: z.array(EffectFilterRef).readonly().optional(),
+  currentPower: z.literal(true).optional(),
 });
 
 export const EffectTargetSchema = z.discriminatedUnion('kind', [
@@ -100,6 +101,7 @@ export const EffectTargetSchema = z.discriminatedUnion('kind', [
     countScale: z.enum(EFFECT_SCALE_SOURCES).optional(),
     attachedTo: z.enum(['source', 'not-source']).optional(),
     deckEnd: z.enum(EFFECT_DECK_ENDS).optional(),
+    chosenBy: z.literal('opponent').optional(),
   })
     .refine((t) => t.countScale === undefined || t.count !== null, {
       message: 'countScale needs a numeric count',
@@ -329,6 +331,8 @@ export const TriggerSubjectFilterSchema = z.strictObject({
   lane: z.enum(['FRONT', 'WING', 'BACK']).optional(),
   turn: z.enum(['own', 'opponent']).optional(),
   causeSide: z.enum(['own', 'opponent']).optional(),
+  fromArea: AreaSchema.optional(),
+  otherThanSource: z.literal(true).optional(),
 });
 
 export const EffectTriggerSchema = z
@@ -348,14 +352,20 @@ export const EffectTriggerSchema = z
     { message: 'a subject filter is not valid on attacks or the activation events' },
   );
 
-export const EffectIRSchema = z.strictObject({
-  cardNo: CardNoSchema,
-  rulesVersion: z.string().min(1),
-  op: EffectOpSchema,
-  trigger: EffectTriggerSchema.optional(),
-  oncePerTurn: z.literal(true).optional(),
-  partial: z.literal(true).optional(),
-});
+export const EffectIRSchema = z
+  .strictObject({
+    cardNo: CardNoSchema,
+    rulesVersion: z.string().min(1),
+    op: EffectOpSchema,
+    trigger: EffectTriggerSchema.optional(),
+    oncePerTurn: z.literal(true).optional(),
+    partial: z.literal(true).optional(),
+    usesPerTurn: z.literal(2).optional(),
+    useSlot: z.literal('second').optional(),
+  })
+  .refine((ir) => ir.oncePerTurn === true || (ir.usesPerTurn === undefined && ir.useSlot === undefined), {
+    message: 'usesPerTurn and useSlot need oncePerTurn',
+  });
 
 export type EffectIR = z.infer<typeof EffectIRSchema>;
 

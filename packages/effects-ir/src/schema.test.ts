@@ -595,6 +595,7 @@ describe('the appended conditions, targets, facets, scale sources and restrictio
       notAttackedThisTurn: true,
       rMin: 2,
       anyOf: [{ ...NO_FILTER, nameIncludes: 'GWEN' }, { ...NO_FILTER, nameIncludes: 'GHOST' }],
+      currentPower: true,
     };
     for (const facet of EFFECT_FILTER_FACETS) {
       expect(() => EffectIRSchema.parse(named({ [facet]: FACETS[facet] })), facet).not.toThrow();
@@ -734,5 +735,131 @@ describe('deckEnd on a selected target', () => {
   it('leaves the key out of an IR that does not use it', () => {
     const plain = wrap({ ...VALID['prune'], target: { ...OPPONENT_BATTLE, area: 'DECK' } });
     expect(JSON.stringify(EffectIRSchema.parse(plain))).not.toMatch(/deckEnd/);
+  });
+});
+
+describe('the turn-end, placement, fight and BASE-count events', () => {
+  const NEW_EVENTS = [
+    'any-turn-ends',
+    'own-card-enters-field',
+    'own-character-wins-fight',
+    'own-character-enters-field-by-call',
+    'own-character-enters-retreat-by-fight-or-opponent-effect',
+    'own-base-count-increases',
+  ] as const;
+  const tag = (event: string, subject?: unknown): unknown => ({
+    ...(wrap(DRAW_ONE) as Record<string, unknown>),
+    trigger: { event, area: 'FIELD', ...(subject === undefined ? {} : { subject }) },
+  });
+
+  it('come right after the Power-change family, in this order', () => {
+    const start = EFFECT_TRIGGER_EVENTS.indexOf('own-character-r-or-power-increases') + 1;
+    expect(EFFECT_TRIGGER_EVENTS.slice(start, start + NEW_EVENTS.length)).toEqual(NEW_EVENTS);
+  });
+
+  it.each(NEW_EVENTS)('accepts %s, with and without a subject filter', (event) => {
+    expect(EffectIRSchema.safeParse(tag(event)).success).toBe(true);
+    expect(EffectIRSchema.safeParse(tag(event, { feature: 'Web' })).success).toBe(true);
+    expect(EffectIRSchema.safeParse(tag(`${event}-x`)).success).toBe(false);
+  });
+});
+
+describe('the fromArea and otherThanSource subject filter keys', () => {
+  const withSubject = (subject: unknown): unknown => ({
+    ...(wrap(DRAW_ONE) as Record<string, unknown>),
+    trigger: { event: 'this-card-enters-void', area: 'VOID', subject },
+  });
+
+  it('accepts an area, the true flag, and causeSide on this-card-enters-void', () => {
+    for (const subject of [{ fromArea: 'RETREAT' }, { otherThanSource: true }, { causeSide: 'own' }]) {
+      const parsed = EffectIRSchema.safeParse(withSubject(subject));
+      expect(parsed.success).toBe(true);
+      expect(parsed.data?.trigger?.subject).toEqual(subject);
+    }
+  });
+
+  it('rejects an unknown area and any flag value but true', () => {
+    for (const subject of [{ fromArea: 'MOON' }, { otherThanSource: false }, { otherThanSource: 'yes' }]) {
+      expect(EffectIRSchema.safeParse(withSubject(subject)).success).toBe(false);
+    }
+  });
+
+  it('serialises a filter without the keys as before', () => {
+    const json = JSON.stringify(EffectIRSchema.parse(withSubject({ levelAtLeast: 2 })));
+    expect(json).not.toContain('fromArea');
+    expect(json).not.toContain('otherThanSource');
+  });
+});
+
+describe('chosenBy on a selected target', () => {
+  const pick = (extra: Record<string, unknown>): unknown =>
+    wrap({ kind: 'retreat', target: { ...OPPONENT_BATTLE, ...extra } });
+
+  it('accepts the opponent and rejects any other chooser', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(pick({ chosenBy: 'opponent' })))).toContain('"chosenBy":"opponent"');
+    expect(EffectIRSchema.safeParse(pick({ chosenBy: 'self' })).success).toBe(false);
+  });
+
+  it('leaves the key out of an IR that does not use it', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(pick({})))).not.toContain('chosenBy');
+  });
+});
+
+describe('the currentPower filter facet', () => {
+  const filtered = (extra: Record<string, unknown>): unknown =>
+    wrap({ kind: 'retreat', target: { ...OPPONENT_BATTLE, filter: { ...NO_FILTER, powerMax: 4500, ...extra } } });
+
+  it('is the last listed facet', () => {
+    expect(EFFECT_FILTER_FACETS.indexOf('currentPower')).toBeGreaterThan(EFFECT_FILTER_FACETS.indexOf('anyOf'));
+  });
+
+  it('accepts true and rejects any other value', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(filtered({ currentPower: true })))).toContain('"currentPower":true');
+    expect(EffectIRSchema.safeParse(filtered({ currentPower: false })).success).toBe(false);
+    expect(EffectIRSchema.safeParse(filtered({ currentPower: 4500 })).success).toBe(false);
+  });
+
+  it('leaves the key out of an IR that does not use it', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(filtered({})))).not.toContain('currentPower');
+  });
+});
+
+describe('the self-current-power scale source', () => {
+  const scaled = (scaleBy: string): unknown => wrap({ ...VALID['stat-mod'], delta: -1, scaleBy });
+
+  it('is appended after host-power and accepted by stat-mod', () => {
+    expect(EFFECT_SCALE_SOURCES.indexOf('self-current-power')).toBeGreaterThan(EFFECT_SCALE_SOURCES.indexOf('host-power'));
+    expect(EffectIRSchema.safeParse(scaled('self-current-power')).success).toBe(true);
+    expect(EffectIRSchema.safeParse(scaled('current-power')).success).toBe(false);
+  });
+});
+
+describe('the per-turn limit keys usesPerTurn and useSlot', () => {
+  const limited = (extra: Record<string, unknown>): unknown => ({
+    ...(wrap(DRAW_ONE) as Record<string, unknown>),
+    ...extra,
+  });
+
+  it('accepts each beside oncePerTurn', () => {
+    expect(EffectIRSchema.safeParse(limited({ oncePerTurn: true, usesPerTurn: 2 })).success).toBe(true);
+    expect(EffectIRSchema.safeParse(limited({ oncePerTurn: true, useSlot: 'second' })).success).toBe(true);
+  });
+
+  it('rejects each without oncePerTurn, and any other value', () => {
+    for (const extra of [
+      { usesPerTurn: 2 },
+      { useSlot: 'second' },
+      { oncePerTurn: true, usesPerTurn: 1 },
+      { oncePerTurn: true, usesPerTurn: 3 },
+      { oncePerTurn: true, useSlot: 'first' },
+    ]) {
+      expect(EffectIRSchema.safeParse(limited(extra)).success, JSON.stringify(extra)).toBe(false);
+    }
+  });
+
+  it('serialises an IR without the keys as before', () => {
+    const json = JSON.stringify(EffectIRSchema.parse(limited({ oncePerTurn: true })));
+    expect(json).not.toContain('usesPerTurn');
+    expect(json).not.toContain('useSlot');
   });
 });

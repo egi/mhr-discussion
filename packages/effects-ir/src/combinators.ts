@@ -469,7 +469,12 @@ export function effect(
   cardNo: CardNo,
   op: EffectOp,
   trigger?: EffectTrigger,
-  options?: { readonly oncePerTurn?: true; readonly partial?: true },
+  options?: {
+    readonly oncePerTurn?: true;
+    readonly partial?: true;
+    readonly usesPerTurn?: 2;
+    readonly useSlot?: 'second';
+  },
 ): EffectIR {
   return {
     cardNo,
@@ -478,6 +483,8 @@ export function effect(
     ...(trigger === undefined ? {} : { trigger }),
     ...(options?.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
     ...(options?.partial === true ? { partial: true as const } : {}),
+    ...(options?.usesPerTurn === undefined ? {} : { usesPerTurn: options.usesPerTurn }),
+    ...(options?.useSlot === undefined ? {} : { useSlot: options.useSlot }),
   };
 }
 

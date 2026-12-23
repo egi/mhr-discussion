@@ -88,6 +88,28 @@ export type EffectArea = (typeof EFFECT_AREAS)[number];
  * is available to the effect as the `power-increase-value` scale source. `would-be-attached` is seen by
  * the host a card is attached to, at the ordinary after-attach moment (discussion 45), with the
  * attachment as the subject and the card whose effect attached it as the cause.
+ *
+ * What counts as entering the FIELD. The FIELD is BATTLE and BASE together (302.1.a), so a character
+ * that arrives face up in BASE counts for `own-character-enters-field`,
+ * `opponent-character-enters-field` and `opponent-character-enters-field-by-effect`. None of the
+ * three ever counts an attached card, because an attached card is not a character (HEAD-JUDGE,
+ * discussion 47). A text that says "your card" uses `own-card-enters-field`, which does count it.
+ *
+ * The last group:
+ * - `any-turn-ends`: the end of every turn, whoever's it is, seen by the cards of both seats. A text
+ *   that says "your turn" uses `turn-ends`, which is seen only by the seat whose turn ended.
+ *   USER-DECISION following mhrdecklab RS-039.
+ * - `own-card-enters-field`: any face-up card of the seat was placed onto the FIELD, a card attached
+ *   from outside the FIELD included (301.25.a). USER-DECISION following mhrdecklab RS-060, RS-068.
+ * - `own-character-wins-fight`: a character of the seat won a fight, by attacking or by defending;
+ *   the subject is the winner. USER-DECISION following mhrdecklab RS-039.
+ * - `own-character-enters-field-by-call`: a character of the seat entered the FIELD by CALL or
+ *   COUNTER CALL (English card text).
+ * - `own-character-enters-retreat-by-fight-or-opponent-effect`: a character of the seat went from
+ *   BATTLE to RETREAT by a lost fight, by Both Lose, by an effect the opponent controls, or by a
+ *   Power of 0 the opponent caused. HEAD-JUDGE, mhrdecklab RS-023 and RS-031.
+ * - `own-base-count-increases`: the seat's BASE holds more cards than before, attached cards
+ *   counted; at most once per applied action. USER-DECISION following mhrdecklab RS-110.
  */
 export const EFFECT_TRIGGER_EVENTS = [
   'enters-field-by-call',
@@ -137,6 +159,13 @@ export const EFFECT_TRIGGER_EVENTS = [
   'own-character-power-decreases',
   'own-character-power-increases',
   'own-character-r-or-power-increases',
+  // Turn-end, placement, fight and BASE-count events, appended last (a stored tag keeps its meaning).
+  'any-turn-ends',
+  'own-card-enters-field',
+  'own-character-wins-fight',
+  'own-character-enters-field-by-call',
+  'own-character-enters-retreat-by-fight-or-opponent-effect',
+  'own-base-count-increases',
 ] as const;
 export type EffectTriggerEvent = (typeof EFFECT_TRIGGER_EVENTS)[number];
 
@@ -190,8 +219,23 @@ export type TriggerSubjectFilter = {
    * the seat of the card carrying the script (`'own'`) or by the other seat (`'opponent'`), read
    * when the event happens. An event with no determinable cause never passes; a battle result is
    * not an effect and gives no cause (user decision D-12, 2026-11-13). Append-only: left out when unused.
+   *
+   * Also valid on `this-card-enters-void` ("enters VOID by your effect"), where the cause is the
+   * effect that moved the card; a cost or a game rule is not an effect and never passes
+   * (USER-DECISION following mhrdecklab RS-059).
    */
   readonly causeSide?: 'own' | 'opponent' | undefined;
+  /**
+   * For a self event that puts the card into VOID: the area the card left ("enters VOID from
+   * RETREAT", English card text). Append-only: left out when unused.
+   */
+  readonly fromArea?: EffectArea | undefined;
+  /**
+   * Leaves out the card carrying the script, so a card does not count itself ("another of your
+   * characters"). USER-DECISION following mhrdecklab RS-039 and RS-068. Append-only: left out when
+   * unused.
+   */
+  readonly otherThanSource?: true | undefined;
 };
 
 /**
@@ -267,6 +311,12 @@ export const EFFECT_SCALE_SOURCES = [
   'filtered-count',
   /** The effective Power of the card the source is attached to. */
   'host-power',
+  /**
+   * The current Power of the effect's own card, as changed by effects; `self-power` stays the printed
+   * one. USER-DECISION, provisional on the unruled engine reading `effective-power-lv-basis`
+   * (301.6.a says "Original" where the printed value is meant). Append-only.
+   */
+  'self-current-power',
 ] as const;
 export type EffectScaleSource = (typeof EFFECT_SCALE_SOURCES)[number];
 
@@ -427,6 +477,12 @@ export type EffectFilter = {
    * every facet is available inside it. An empty list matches nothing. Append-only.
    */
   readonly anyOf?: readonly EffectFilter[] | undefined;
+  /**
+   * `powerMin` and `powerMax` read the current Power, as changed by effects. USER-DECISION,
+   * provisional on the unruled engine reading `effective-power-lv-basis` (301.6.a says "Original"
+   * where the printed value is meant). Append-only: left out when unused.
+   */
+  readonly currentPower?: true | undefined;
 };
 
 /**
@@ -495,6 +551,13 @@ export type EffectTarget =
        * hashes the same.
        */
       readonly deckEnd?: EffectDeckEnd | undefined;
+      /**
+       * The opponent of the effect's controller makes the pick ("chosen by your opponent"). The
+       * controller is the player whose FIELD the card stands on, not its owner (301.3, 301.4).
+       * USER-DECISION following mhrdecklab RS-041. Append-only: left out when unused, i.e. when the
+       * controller picks.
+       */
+      readonly chosenBy?: 'opponent' | undefined;
     }
   /** The character the source card is attached to ("the character this card is attached to"). */
   | { readonly kind: 'host-of-source' }
@@ -885,6 +948,7 @@ export const EFFECT_FILTER_FACETS = [
   'notAttackedThisTurn',
   'rMin',
   'anyOf',
+  'currentPower',
 ] as const satisfies readonly (keyof EffectFilter)[];
 
 const everyFacetListed: [
@@ -934,6 +998,16 @@ export type EffectIR = {
    * a narrowed choice). The interpreter ignores it; the coverage badge reads it. Absent otherwise.
    */
   readonly partial?: true | undefined;
+  /**
+   * The effect may be used twice in a turn (printed TWICE PER TURN). Needs `oncePerTurn: true`,
+   * which keeps marking the effect as limited. Append-only: left out when unused.
+   */
+  readonly usesPerTurn?: 2 | undefined;
+  /**
+   * The effect has its own per-turn limit, apart from the card's first limited effect, for a card
+   * that prints two limited effects. Needs `oncePerTurn: true`. Append-only: left out when unused.
+   */
+  readonly useSlot?: 'second' | undefined;
 };
 
 /** An authored card script: a pure function producing the card's effect IR. */
@@ -942,7 +1016,11 @@ export type CardScript = () => EffectIR;
 /**
  * A card with several printed effect lines: element N is the Nth printed effect line (keywords
  * excluded; AUTO lines are numbered separately in `auto.ts`). The list is append-only, never
- * reordered or removed. The facet is additive, so a `() => EffectIR` script keeps its exact IR
+ * reordered or removed, with one exception: a missing TRIG clause may be inserted at its printed
+ * place. That is safe because a TRIG clause has no copy address: a recorded copy address numbers
+ * only the offered activate, COUNTER and untagged clauses, in that order. The coverage badge matches
+ * the clauses to the printed lines by position, so the inserted clause has to sit where it is
+ * printed. The facet is additive, so a `() => EffectIR` script keeps its exact IR
  * JSON and hash.
  */
 export type MultiClauseScript = () => readonly [EffectIR, EffectIR, ...EffectIR[]];
