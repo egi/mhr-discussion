@@ -15,8 +15,10 @@
  * pruned, this card is placed from the HAND into the field, BATTLE or BASE (302.1.a). The player
  * names the area.
  *
- * With one or two such Machines the effect prunes those, as far as it can go (304.1.d), and this
- * card stays in the HAND, because the text before "If you do" was not done in full.
+ * Can be activated only with at least three such Machines of different names in the RETREAT: what
+ * comes before "If you do" must be possible (USER-DECISION via mhrdecklab, RS-036). With fewer the
+ * activation is refused and nothing is pruned. A name is all the text in it (201.7.b), so two
+ * characters that share a name but not a title have different names.
  *
  * "If you do" needs the earlier text done in full: Reading B, USER-DECISION 2026-11-04 (discussion
  * 10 item 3), on the inference that the phrase is [After doing so] (301.38.a). The head judge has
@@ -27,6 +29,7 @@
 import { asCardNo, asRuleKey } from '@mhr/core';
 import {
   characters,
+  conditional,
   effect,
   ifDone,
   prune,
@@ -45,6 +48,8 @@ export const CARD_NO = asCardNo('BP01-040');
 export const RULE_DECLARATION = declareRules({
   rules: [
     { key: asRuleKey('304.2.a'), reviewedHash: '27e81bd820cf' }, // activated effect resolves immediately
+    { key: asRuleKey('304.2.b'), reviewedHash: 'bc71dd561b8a' }, // activation needs resolvable content
+    { key: asRuleKey('201.7.b'), reviewedHash: '80e9cf329e21' }, // a name is all the text in it
     { key: asRuleKey('301.17.a'), reviewedHash: '3200ad9250ee' }, // prune places the card into VOID
     { key: asRuleKey('301.12.a'), reviewedHash: 'dadfa25956d9' }, // place face-up into field
     { key: asRuleKey('302.1.a'), reviewedHash: 'ea63c3694178' }, // FIELD area
@@ -59,17 +64,19 @@ export const RULE_DECLARATION = declareRules({
   ],
 });
 
+/** The Machines to prune: characters with pairwise different names. */
+const MACHINES = characters({ feature: 'Machine', differentNameFrom: 'selected' });
+
 /** The effect's IR. */
 export function script(): EffectIR {
   return effect(
     CARD_NO,
-    sequence(
-      step(
-        prune(
-          select('self', 'RETREAT', characters({ feature: 'Machine', differentNameFrom: 'selected' }), 3),
-        ),
+    conditional(
+      { kind: 'have', side: 'self', area: 'RETREAT', filter: MACHINES, min: 3, max: null },
+      sequence(
+        step(prune(select('self', 'RETREAT', MACHINES, 3))),
+        ifDone(relocate(source(), { side: 'self', area: 'FIELD', faceDown: false })),
       ),
-      ifDone(relocate(source(), { side: 'self', area: 'FIELD', faceDown: false })),
     ),
     trigger('activate', 'HAND'),
   );

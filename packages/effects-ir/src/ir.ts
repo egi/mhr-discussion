@@ -583,7 +583,11 @@ export type EffectDestination = {
 
 /** The closed set of conditions an effect can test. */
 export type EffectCondition =
-  /** The side has between `min` and `max` matching cards in the area (`max: null` is no upper bound). */
+  /**
+   * The side has between `min` and `max` matching cards in the area (`max: null` is no upper bound).
+   * With `differentNameFrom: 'selected'` in the filter the cards are counted by name: cards with the
+   * same name count once ("3 characters with different name").
+   */
   | {
       readonly kind: 'have';
       readonly side: EffectSide;
