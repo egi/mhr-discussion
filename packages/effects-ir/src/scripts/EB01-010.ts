@@ -7,15 +7,16 @@
  *   calling, you may move 1 of your opponent's characters with Lv3 or below from BATTLE to
  *   your opponent's BASE.
  *
- * The script is the effect after the trigger: an optional move of one opposing BATTLE character
- * with Lv3 or below to the opposing BASE. "When your character with Lv4 or above enters the
- * field by calling" names another card than this one, and the once-per-turn limit is a use
- * limit, so neither is an op and the script carries no trigger tag. It has the same text and
- * the same script as BP01-016.
+ * One clause: TRIG BATTLE, once per turn (own-character-enters-field-by-call, BATTLE, a character
+ * with Lv4 or above). It fires when a character of the player with printed Lv4 or above is called to
+ * the BATTLE or the BASE, on a COUNTER CALL too, and not when an effect places one on the field. This
+ * card is Lv3, so its own call never fires it. The effect is optional (304.1.a): the player may move
+ * one opposing BATTLE character with Lv3 or below to the opposing BASE.
+ * It has the same text and the same script as BP01-016.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
-import { characters, effect, optional, relocate, select } from '../combinators';
+import { characters, effect, optional, relocate, select, trigger } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
 
@@ -41,5 +42,7 @@ export function script(): EffectIR {
         faceDown: false,
       }),
     ),
+    trigger('own-character-enters-field-by-call', 'BATTLE', undefined, { levelAtLeast: 4 }),
+    { oncePerTurn: true },
   );
 }
