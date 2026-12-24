@@ -1,5 +1,6 @@
 /**
- * SP01-080, a character that sends a low-Lv opposing BATTLE character back to its BASE on a call.
+ * SP01-080, a character that, when it is called, moves a low-Lv opposing character between the BATTLE
+ * and the BASE.
  *
  * Printed text (official card):
  *
@@ -8,17 +9,23 @@
  *   TRIG【BASE】:When this card enters the field by calling, you may move 1 of your opponent's
  *   characters with Lv3 or below from BASE to your opponent's BATTLE.
  *
- * Scripted clause: the TRIG【BATTLE】 clause. Not modelled: the TRIG【BASE】 clause (the BASE-to-
- * BATTLE move), which stays on the manual path. Two TRIG clauses with one scripted, so the badge
- * is partial by clause count.
+ * Two clauses in printed order (a multi-clause script, read through `scriptClauses`):
  *
- * Event tag: enters-field-by-call, BATTLE (201.10.d.2). The trigger fires only when this card
- * entered by calling, not when it was placed by effect (discussion 31,
- * HEAD-JUDGE via F-09). The move is optional (304.1.a). It is a same-player BATTLE-BASE move of
- * the opponent's character (301.24.b), written as `relocate` to the opponent's BASE and not as the
- * acting player's own `battle-move`: the character leaves the opponent's BATTLE and lands in the
- * opponent's BASE, nothing crosses sides. A full BASE follows discussion 24
- * (principle HEAD-JUDGE F-29, cases CONSENSUS): the move is not done and raises no error.
+ *   0  TRIG BATTLE  (enters-field-by-call, BATTLE)
+ *   1  TRIG BASE    (enters-field-by-call, BASE)
+ *
+ * The clause of the area this card was CALLED into fires; the other does not. Neither fires when it
+ * was placed by an effect (discussion 31, HEAD-JUDGE via F-09). The move is optional (304.1.a). It is
+ * a same-player BATTLE-BASE move of the opponent's character (301.24.b), written as `relocate` to
+ * the opponent's area and not as the acting player's own `battle-move`: the character stays on the
+ * opponent's side, nothing crosses sides.
+ *
+ * Clause 0 moves from the BATTLE to the BASE. A full BASE follows discussion 24 (principle HEAD-JUDGE
+ * F-29, cases CONSENSUS): the move is not done and raises no error.
+ *
+ * Clause 1 moves from the BASE to an empty BATTLE area of the opponent, which the player of this card
+ * names, because the text gives the move to that player. A set card is not a character and is not
+ * offered. With no empty area the move is not done.
  *
  * The Lv bound reads the printed Lv; `effective-power-lv-basis` is UNRULED, so the printed
  * reading is a flagged choice.
@@ -36,23 +43,37 @@ export const RULE_DECLARATION = declareRules({
     { key: asRuleKey('304.1.a'), reviewedHash: 'd1cde41a6928' }, // optional trigger
     { key: asRuleKey('201.10.d.2'), reviewedHash: 'bc5181d4de09' }, // trigger effect
     { key: asRuleKey('301.24.b'), reviewedHash: '5ebdfc22a919' }, // effect BATTLE-BASE move
+    { key: asRuleKey('302.2.a'), reviewedHash: '34c5cf52cc7d' }, // BATTLE area
     { key: asRuleKey('302.6.a'), reviewedHash: 'a0baa15958d8' }, // BASE area
     { key: asRuleKey('304.1.d'), reviewedHash: '7986869359ce' }, // resolve to the greatest extent
   ],
   rulings: [{ discussion: '24', rule: asRuleKey('304.1.d') }],
 });
 
-/** The effect's IR. */
-export function script(): EffectIR {
-  return effect(
-    CARD_NO,
-    optional(
-      relocate(select('opponent', 'BATTLE', characters({ lvMax: 3 })), {
-        side: 'opponent',
-        area: 'BASE',
-        faceDown: false,
-      }),
+/** The two clauses' IR, in printed order. */
+export function script(): readonly [EffectIR, EffectIR] {
+  return [
+    effect(
+      CARD_NO,
+      optional(
+        relocate(select('opponent', 'BATTLE', characters({ lvMax: 3 })), {
+          side: 'opponent',
+          area: 'BASE',
+          faceDown: false,
+        }),
+      ),
+      trigger('enters-field-by-call', 'BATTLE'),
     ),
-    trigger('enters-field-by-call', 'BATTLE'),
-  );
+    effect(
+      CARD_NO,
+      optional(
+        relocate(select('opponent', 'BASE', characters({ lvMax: 3 })), {
+          side: 'opponent',
+          area: 'BATTLE',
+          faceDown: false,
+        }),
+      ),
+      trigger('enters-field-by-call', 'BASE'),
+    ),
+  ];
 }

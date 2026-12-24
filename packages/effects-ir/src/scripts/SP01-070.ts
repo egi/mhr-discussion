@@ -1,5 +1,6 @@
 /**
- * SP01-070, an attachment that discards the top 3 cards of its owner's deck when it is attached.
+ * SP01-070, an attachment that discards the top 3 cards of its owner's deck when it is attached, and
+ * that can be pruned to bring back a Web character from VOID.
  *
  * Printed text (official card):
  *
@@ -9,20 +10,56 @@
  *   card on the field. If you do, you place that character onto your BATTLE. If that character is
  *   with Lv4 or above, you discard 1 of your cards in HAND extra.
  *
- * Event tag: this-card-attached, FIELD. A script carries one clause, so this is the first printed
- * clause (TRIG): the top 3 cards of the player's own deck are discarded when this card is
- * attached to a character on the field. With fewer than 3 cards in the deck the effect does as
- * much as it can (304.1.d; discussion 24, HEAD-JUDGE). The second TRIG【FIELD】 clause
- * (the Web character entering VOID, the prune, the placement onto BATTLE and the Lv4 extra discard)
- * is not modelled and stays on the manual path, so the card badges partial. The grouping mechanism
- * of same-event triggers is still open (discussions 16 and 17, tiers HEAD-JUDGE for the rule and
- * ESCALATE-OPEN for the mechanism; no ruling link). The openness is not limited to
- * the unmodelled VOID clause: this scripted attach trigger is itself a same-event trigger, so it
- * may be affected in principle. No hand flag is set.
+ * Two clauses in printed order (a multi-clause script, read through `scriptClauses`):
+ *
+ *   0  TRIG FIELD  (this-card-attached, FIELD)
+ *   1  TRIG FIELD  (own-character-enters-void, FIELD, a Web character)
+ *
+ * Clause 0. The top 3 cards of the player's own deck are discarded when this card is attached to a
+ * character on the field. With fewer than 3 cards in the deck the effect does as much as it can
+ * (304.1.d; discussion 24, HEAD-JUDGE).
+ *
+ * Clause 1. Fires when a Web character of the player enters VOID, from any area (USER-DECISION via
+ * mhrdecklab, RS-059). Optional (304.1.a): the player may prune this card, whether it is a character
+ * or an attached card on the FIELD. If that was done, "that character" is placed onto the BATTLE, in
+ * the area the player names. If it has Lv4 or above the player also discards 1 HAND card. That
+ * sentence has no "If you do" of its own, so the discard is done also when the BATTLE has no room,
+ * and the placement also when the HAND is empty (304.1.d). The Lv is asked first in the script, with
+ * the same answer: the printed Lv does not change when the character is placed.
+ *
+ * Several Web characters entering VOID together give one offer each; the effect can be used once,
+ * because using it prunes this card (USER-DECISION via mhrdecklab, RS-090).
+ *
+ * Open reading (UNRULED, engine reading `effective-power-lv-basis`): the Lv is the printed Lv.
+ *
+ * "If you do" needs the earlier text done in full: Reading B, USER-DECISION 2026-11-04 (discussion
+ * 10 item 3), on the inference that the phrase is [After doing so] (301.38.a). The head judge has
+ * not ruled the phrase.
+ *
+ * OPEN-RULING 17, tier: HEAD-JUDGE for the result, ESCALATE-OPEN for the grouping mechanism: which
+ * triggers of one event form one unit is not settled, and nothing is generalised here. It touches
+ * both clauses. Discussion 16 (HEAD-JUDGE) is about where a derived trigger resolves.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
-import { effect, mill, trigger } from '../combinators';
+import {
+  ANY_CARD,
+  characters,
+  conditional,
+  discard,
+  effect,
+  ifDone,
+  mill,
+  optional,
+  prune,
+  relocate,
+  select,
+  sequence,
+  source,
+  step,
+  subject,
+  trigger,
+} from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
 
@@ -32,12 +69,40 @@ export const RULE_DECLARATION = declareRules({
   rules: [
     { key: asRuleKey('201.10.d.2'), reviewedHash: 'bc5181d4de09' }, // trigger effect
     { key: asRuleKey('301.25.a'), reviewedHash: 'c2f486b7c72e' }, // attached card
+    { key: asRuleKey('304.1.a'), reviewedHash: 'd1cde41a6928' }, // optional trigger
+    { key: asRuleKey('301.17.a'), reviewedHash: '3200ad9250ee' }, // prune places the card into VOID
+    { key: asRuleKey('301.12.a'), reviewedHash: 'dadfa25956d9' }, // place face-up
+    { key: asRuleKey('302.2.a'), reviewedHash: '34c5cf52cc7d' }, // BATTLE area
+    { key: asRuleKey('301.15.a.2'), reviewedHash: '7ff4da381ca1' }, // discard from HAND
+    { key: asRuleKey('304.1'), reviewedHash: 'd566cc2d7ec3' }, // triggered effects
     { key: asRuleKey('304.1.d'), reviewedHash: '7986869359ce' }, // resolve to the greatest extent
   ],
-  rulings: [],
+  rulings: [
+    // 17: ESCALATE-OPEN for the grouping mechanism.
+    { discussion: '17', rule: asRuleKey('304.1') },
+  ],
 });
 
-/** The effect's IR. */
-export function script(): EffectIR {
-  return effect(CARD_NO, mill('self', 'top', 3, 'discard'), trigger('this-card-attached', 'FIELD'));
+/** The two clauses' IR, in printed order. */
+export function script(): readonly [EffectIR, EffectIR] {
+  const place = relocate(subject(), { side: 'self', area: 'BATTLE', faceDown: false });
+  return [
+    effect(CARD_NO, mill('self', 'top', 3, 'discard'), trigger('this-card-attached', 'FIELD')),
+    effect(
+      CARD_NO,
+      optional(
+        sequence(
+          step(prune(source())),
+          ifDone(
+            conditional(
+              { kind: 'subject-matches', filter: characters({ lvMin: 4 }) },
+              sequence(step(place), step(discard(select('self', 'HAND', ANY_CARD)))),
+              place,
+            ),
+          ),
+        ),
+      ),
+      trigger('own-character-enters-void', 'FIELD', undefined, { feature: 'Web' }),
+    ),
+  ];
 }

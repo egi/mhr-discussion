@@ -8,19 +8,38 @@
  *   TRIG【BATTLE】:When this card is attacked, your opponent's attacking character gets the
  *   ability 【ASSAULT】 this turn.
  *
- * Event tag: activate, RETREAT. A script carries one clause, so this is the first printed clause
- * (ACTI, 201.10.f.2): an own Human character on the BATTLE is retreated (the cost), and only if
+ * Two clauses in printed order (a multi-clause script, read through `scriptClauses`):
+ *
+ *   0  ACTI RETREAT  (activate, RETREAT)
+ *   1  TRIG BATTLE   (is-attacked, BATTLE)
+ *
+ * Clause 0 (201.10.f.2). An own Human character on the BATTLE is retreated (the cost), and only if
  * that was done is this card placed from the RETREAT onto the BATTLE (placement by effect). With
  * no own Human on the BATTLE nothing is done and the card stays in the RETREAT; a non-Human is not
  * a legal choice. If the BATTLE cannot take the card the effect does as much as it can
- * (304.1.d; discussion 24). The second clause (TRIG【BATTLE】, the attacker gets ASSAULT, rule
- * 305.4.a) is not modelled and stays on the manual path, so the card badges partial. With no
- * target the activation is still usable by the cost (discussion 25, HEAD-JUDGE, provisional:
- * applied by principle, the discussion names other cards).
+ * (304.1.d; discussion 24). With no target the activation is still usable by the cost (discussion
+ * 25, HEAD-JUDGE, provisional: applied by principle, the discussion names other cards).
+ *
+ * Clause 1. Mandatory (304.1.b). The attacking character is the subject of the event. It gets
+ * ASSAULT for the turn, so if it wins this fight, or a later one this turn, by attacking, it counts
+ * as having successfully attacked a Weakness (305.4.a).
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
-import { characters, effect, ifDone, relocate, retreat, select, sequence, source, step, trigger } from '../combinators';
+import {
+  characters,
+  effect,
+  grantAbility,
+  ifDone,
+  relocate,
+  retreat,
+  select,
+  sequence,
+  source,
+  step,
+  subject,
+  trigger,
+} from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
 
@@ -30,6 +49,9 @@ export const RULE_DECLARATION = declareRules({
   rules: [
     { key: asRuleKey('201.10.f.2'), reviewedHash: 'cd3f45d43dbb' }, // activated effect
     { key: asRuleKey('302.2.a'), reviewedHash: '34c5cf52cc7d' }, // BATTLE area
+    { key: asRuleKey('304.1.b'), reviewedHash: '8c3ab46e7230' }, // mandatory trigger
+    { key: asRuleKey('305.4.a'), reviewedHash: 'c1de4889c0ff' }, // ASSAULT
+    { key: asRuleKey('303.2.a.6.1.2'), reviewedHash: '06effe272462' }, // this-turn effects end
     { key: asRuleKey('304.1.d'), reviewedHash: '7986869359ce' }, // resolve to the greatest extent
   ],
   rulings: [
@@ -38,14 +60,17 @@ export const RULE_DECLARATION = declareRules({
   ],
 });
 
-/** The effect's IR. */
-export function script(): EffectIR {
-  return effect(
-    CARD_NO,
-    sequence(
-      step(retreat(select('self', 'BATTLE', characters({ feature: 'Human' })))),
-      ifDone(relocate(source(), { side: 'self', area: 'BATTLE', faceDown: false })),
+/** The two clauses' IR, in printed order. */
+export function script(): readonly [EffectIR, EffectIR] {
+  return [
+    effect(
+      CARD_NO,
+      sequence(
+        step(retreat(select('self', 'BATTLE', characters({ feature: 'Human' })))),
+        ifDone(relocate(source(), { side: 'self', area: 'BATTLE', faceDown: false })),
+      ),
+      trigger('activate', 'RETREAT'),
     ),
-    trigger('activate', 'RETREAT'),
-  );
+    effect(CARD_NO, grantAbility(subject(), 'ASSAULT'), trigger('is-attacked', 'BATTLE')),
+  ];
 }

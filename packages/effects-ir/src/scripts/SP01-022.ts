@@ -9,23 +9,29 @@
  *   may swap this card in HAND and that character. If you do, this card gets the ability
  *   【Double Attack】this turn.
  *
- * The script is the second TRIG. It starts from the HAND when one of the controller's Web
- * characters wins a fight as the attacker (`wins-fight-by-attacking`, narrowed to the Web feature).
- * "That character" is the winner, not the loser the event names as its subject. The swap is
- * optional (304.1.a); a HAND card swapped with a field card is placed and the field card moves
- * (301.18.f), and the swap is refused while an effect keeps the winner from moving (301.18.h). Only
- * if the swap was done does this card, now standing where the winner stood, get DOUBLE ATTACK for
- * the turn (an "If you do" step, so a declined swap grants nothing).
+ * Two clauses in printed order (a multi-clause script, read through `scriptClauses`):
  *
- * The first TRIG (`this-card-attached`, the host gets DOUBLE ATTACK) is a separate effect and is not
- * part of this script. A defender that wins does not start this trigger (wins by attacking only).
+ *   0  TRIG FIELD  (this-card-attached, FIELD)
+ *   1  TRIG HAND   (wins-fight-by-attacking, HAND, a Web character)
+ *
+ * Clause 0. Mandatory (304.1.b). The character this card is attached to, on the BATTLE or in the BASE,
+ * gets DOUBLE ATTACK for the turn.
+ *
+ * Clause 1. It starts from the HAND when one of the controller's Web characters wins a fight as the
+ * attacker; a defender that wins does not start it. "That character" is the winner, not the loser
+ * the event names as its subject. The swap is optional (304.1.a); a HAND card swapped with a field
+ * card is placed and the field card moves (301.18.f), and the swap is refused while an effect keeps
+ * the winner from moving (301.18.h). Only if the swap was done does this card, now standing where
+ * the winner stood, get DOUBLE ATTACK for the turn (an "If you do" step, so a declined swap grants
+ * nothing).
  *
  * Readings settled by USER-DECISION; the head judge has not ruled:
  * - A swap with a card from another area counts as a re-attach for the cards the winner carried, so
  *   their attach triggers fire again (discussion 20).
  * - A HAND card swapped onto the FIELD is placed there, so "enters the field" effects start
  *   (301.18.f, following mhrdecklab RS-062). Swapping a character with its own attached card is a
- *   move, and the card that becomes attached counts as attached (following mhrdecklab RS-061).
+ *   move, and the card that becomes attached counts as attached (following mhrdecklab RS-061), so
+ *   clause 0 starts when this card is swapped under the card that was attached to it.
  *
  * Provisional reading, not settled:
  * - DOUBLE ATTACK is read literally (305.3.a: a second attack opportunity); discussion 13 items
@@ -36,6 +42,7 @@ import { asCardNo, asRuleKey } from '@mhr/core';
 import {
   effect,
   grantAbility,
+  hostOfSource,
   ifDone,
   optional,
   sequence,
@@ -53,6 +60,8 @@ export const CARD_NO = asCardNo('SP01-022');
 export const RULE_DECLARATION = declareRules({
   rules: [
     { key: asRuleKey('304.1.a'), reviewedHash: 'd1cde41a6928' }, // optional trigger
+    { key: asRuleKey('304.1.b'), reviewedHash: '8c3ab46e7230' }, // mandatory trigger
+    { key: asRuleKey('301.25.a'), reviewedHash: 'c2f486b7c72e' }, // attached card
     { key: asRuleKey('301.18.f'), reviewedHash: '1dfd38a20178' }, // swap with a HAND card
     { key: asRuleKey('301.18.c'), reviewedHash: 'ecf7cbe1e937' }, // swapped cards exchange attached cards
     { key: asRuleKey('301.18.h'), reviewedHash: 'bce92f4d4890' }, // movement prevention blocks swap
@@ -72,13 +81,16 @@ export const RULE_DECLARATION = declareRules({
   ],
 });
 
-/** The effect's IR. */
-export function script(): EffectIR {
-  return effect(
-    CARD_NO,
-    optional(
-      sequence(step(swap(source(), winningCharacter())), ifDone(grantAbility(source(), 'DOUBLE ATTACK'))),
+/** The two clauses' IR, in printed order. */
+export function script(): readonly [EffectIR, EffectIR] {
+  return [
+    effect(CARD_NO, grantAbility(hostOfSource(), 'DOUBLE ATTACK'), trigger('this-card-attached', 'FIELD')),
+    effect(
+      CARD_NO,
+      optional(
+        sequence(step(swap(source(), winningCharacter())), ifDone(grantAbility(source(), 'DOUBLE ATTACK'))),
+      ),
+      trigger('wins-fight-by-attacking', 'HAND', undefined, { feature: 'Web' }),
     ),
-    trigger('wins-fight-by-attacking', 'HAND', undefined, { feature: 'Web' }),
-  );
+  ];
 }
