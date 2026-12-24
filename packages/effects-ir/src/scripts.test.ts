@@ -173,8 +173,12 @@ const TAGGED: Readonly<Record<string, Tag | readonly Tag[]>> = {
   "SD04-011": { event: "activate", area: "BATTLE" },
   "SP01-062": { event: "activate", area: "BASE" },
   "BP01-022": { event: "enters-field-by-call", area: "FIELD" },
+  "BP01-013": { event: "enters-field-by-call", area: "FIELD" },
   "BP01-023": { event: "activate-counter", area: "FIELD" },
-  "BP01-028": { event: "activate", area: "HAND" },
+  "BP01-028": [
+    { event: "activate", area: "HAND" },
+    { event: "enters-field", area: "FIELD" },
+  ],
   "BP01-030": { event: "activate", area: "HAND" },
   "BP01-033": {
     event: "attacks",
@@ -295,7 +299,10 @@ const TAGGED: Readonly<Record<string, Tag | readonly Tag[]>> = {
   "PB01-005": { event: "activate", area: "HAND" },
   "PB01-007": { event: "attacks", area: "BATTLE" },
   "PB01-009": { event: "activate", area: "HAND" },
-  "PB01-010": { event: "activate", area: "HAND" },
+  "PB01-010": [
+    { event: "activate", area: "HAND" },
+    { event: "enters-field", area: "BATTLE" },
+  ],
   "PB01-011": { event: "activate", area: "VOID" },
   "SD02-007": { event: "activate", area: "HAND" },
   "SD02-009": { event: "activate", area: "BASE" },
@@ -352,7 +359,11 @@ const TAGGED: Readonly<Record<string, Tag | readonly Tag[]>> = {
   "SP01-010": { event: "activate", area: "BATTLE" },
   "SP01-015": { event: "host-attacks", area: "BATTLE" },
   "SP01-041": { event: "wins-fight", area: "BATTLE" },
-  "SP01-042": { event: "activate", area: "BATTLE" },
+  "SP01-042": [
+    { event: "activate", area: "BATTLE" },
+    { event: "turn-starts", area: "FIELD" },
+  ],
+  "SD03-008": { event: "activate", area: "BATTLE" },
   "SD01-007": { event: "enters-field-by-call", area: "FIELD" },
   "SP01-001": [
     { event: "enters-retreat-from-field", area: "RETREAT" },
@@ -478,7 +489,10 @@ const TAGGED: Readonly<Record<string, Tag | readonly Tag[]>> = {
     { event: "activate", area: "HAND" },
     { event: "turn-ends", area: "BATTLE" },
   ],
-  "SP01-068": { event: "enters-retreat-by-losing-fight", area: "RETREAT" },
+  "SP01-068": [
+    { event: "enters-retreat-by-losing-fight", area: "RETREAT" },
+    { event: "this-card-attached", area: "BATTLE" },
+  ],
   "SP01-040": { event: "activate", area: "HAND" },
   "SP01-049": { event: "activate", area: "BATTLE" },
   "SP01-070": [
@@ -562,7 +576,7 @@ describe("trigger tags", () => {
   it("tags exactly the pinned scripts, with the pinned event and area", () => {
     const taggedKeys = [...new Set(tagged.map(([key]) => key))].sort();
     expect(taggedKeys).toEqual(Object.keys(TAGGED).sort());
-    expect(tagged).toHaveLength(257);
+    expect(tagged).toHaveLength(263);
     for (const [key, i, ir] of tagged) {
       const want = TAGGED[key];
       expect(ir.trigger).toEqual(Array.isArray(want) ? want[i] : want);
@@ -599,7 +613,7 @@ describe("trigger tags", () => {
 });
 
 describe("oncePerTurn marker", () => {
-  it("is set on EB01-007, BP01-009, BP01-016, EB01-010, SD03-009, SP01-016, SD02-005, SD02-008, SD04-007, SD04-011, BP01-019, EB01-008, SD03-005, SD04-006, BP01-023, BP01-035#0, BP01-045, BP01-047, BP01-069, BP01-073, BP01-105, SP01-006, SP01-023#1, SP01-043, SP01-062, SP01-042, SD01-003, SD01-016, BP01-096, BP01-108, BP01-113, BP01-091, BP01-048, BP01-070, BP01-067, SD04-004, PB01-011, SP01-012, SD01-001, SP01-021, SD03-017, SP01-020, SP01-038, SD02-009, SD02-011, SD03-006, SP01-008, SP01-010, SP01-055, SP01-056, SP01-060, SP01-049, SP01-069, SP01-078, BP01-062, SP01-007, SD01-002, SP01-036, SP01-019, SP01-072, SP01-075, SP01-011, SP01-058, BP01-101, SP01-066, SP01-029, SP01-064#0, SP01-064#1, SP01-065#0, SP01-065#1, SP01-047#1, SP01-026#0, SP01-009#0, SP01-002, SP01-048, BP01-074, BP01-087, SP01-034#1, BP01-010#1, BP01-104#1, SD02-006#1, SP01-030#1 and SP01-074#1 alone and absent (not undefined-valued) everywhere else", () => {
+  it("is set on EB01-007, BP01-009, BP01-016, EB01-010, SD03-009, SP01-016, SD02-005, SD02-008, SD04-007, SD04-011, BP01-019, EB01-008, SD03-005, SD04-006, BP01-023, BP01-035#0, BP01-045, BP01-047, BP01-069, BP01-073, BP01-105, SP01-006, SP01-023#1, SP01-043, SP01-062, SP01-042#0, SP01-042#1, SD03-008, SD01-003, SD01-016, BP01-096, BP01-108, BP01-113, BP01-091, BP01-048, BP01-070, BP01-067, SD04-004, PB01-011, SP01-012, SD01-001, SP01-021, SD03-017, SP01-020, SP01-038, SD02-009, SD02-011, SD03-006, SP01-008, SP01-010, SP01-055, SP01-056, SP01-060, SP01-049, SP01-069, SP01-078, BP01-062, SP01-007, SD01-002, SP01-036, SP01-019, SP01-072, SP01-075, SP01-011, SP01-058, BP01-101, SP01-066, SP01-029, SP01-064#0, SP01-064#1, SP01-065#0, SP01-065#1, SP01-047#1, SP01-026#0, SP01-009#0, SP01-002, SP01-048, BP01-074, BP01-087, SP01-034#1, BP01-010#1, BP01-104#1, SD02-006#1, SP01-030#1 and SP01-074#1 alone and absent (not undefined-valued) everywhere else", () => {
     for (const [baseNo, script] of Object.entries(CARD_SCRIPTS)) {
       const clauses = scriptClauses(script);
       // Keyed by cardNo for a one-clause card, `<cardNo>#<index>` for a multi-clause card.
@@ -627,7 +641,9 @@ describe("oncePerTurn marker", () => {
         cardNo === "BP01-096" ||
         cardNo === "SD01-016" ||
         cardNo === "SD01-003" ||
-        cardNo === "SP01-042" ||
+        cardNo === "SP01-042#0" ||
+        cardNo === "SP01-042#1" ||
+        cardNo === "SD03-008" ||
         cardNo === "BP01-069" ||
         cardNo === "BP01-073" ||
         cardNo === "BP01-105" ||
@@ -696,6 +712,18 @@ describe("oncePerTurn marker", () => {
       }
       }
     }
+  });
+});
+
+describe("the other per-turn limits", () => {
+  const clausesWith = (key: "usesPerTurn" | "useSlot"): string[] =>
+    Object.entries(CARD_SCRIPTS).flatMap(([cardNo, script]) =>
+      scriptClauses(script).flatMap((ir, i) => (key in ir ? [`${cardNo}#${i} ${ir[key]}`] : [])),
+    );
+
+  it("sets TWICE PER TURN on SD03-008 alone, and a second limit on SP01-042 alone", () => {
+    expect(clausesWith("usesPerTurn")).toEqual(["SD03-008#0 2"]);
+    expect(clausesWith("useSlot")).toEqual(["SP01-042#1 second"]);
   });
 });
 
