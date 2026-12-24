@@ -7,19 +7,23 @@
  *   If you do, you place this card from VOID into your field, and your opponent's character
  *   in FRONT gets Power-1000 in this turn.
  *
- * The script is the effect after the trigger: an optional discard of two HAND cards, then, only
- * if that was done in full, this card is placed into the field and the opposing FRONT character
- * loses 1000 Power until the end of the turn. Entering VOID from RETREAT is not an existing
- * trigger event, so the script carries no trigger tag. Placing a card into the field is a
- * relocate whose spot the text does not name, so the interpreter takes the player's placement (a
- * free lane or the BASE) and, without one, answers EFFECT_UNEXECUTABLE and changes nothing.
+ * One clause: TRIG VOID (this-card-enters-void, VOID, from the RETREAT).
  *
- * The discard is a cost that must be paid in full (user decision of 2026-11-13, tier: user
- * decision, FAQ F-29), overriding the "do as much as you can" default for counted discards. With
- * fewer than 2 cards in the HAND nothing is discarded, this card stays in the VOID and the
- * opposing Power is unchanged. The IR therefore checks for 2 HAND cards before the discard.
- * "If you do" follows Reading B (discussion 10 item 3, user decision of 2026-11-04, closed; CR
- * 301.38.a, [After doing so], needs all earlier text resolved in full).
+ * Fires when this card goes from the RETREAT to VOID, whoever pruned it. It does not fire from any
+ * other area. The effect is optional (304.1.a): two HAND cards are discarded and, only if that was done
+ * in full, this card is placed face-up on the player's field, BATTLE or BASE (302.1.a), and the opposing
+ * FRONT character gets Power-1000 until the end of the turn. The text names no spot, so the player
+ * chooses a free lane or the BASE.
+ *
+ * The discard is a cost that must be paid in full (USER-DECISION 2026-11-13, FAQ F-29), overriding
+ * the "do as much as you can" default for counted discards. With fewer than 2 cards in the HAND
+ * nothing is discarded, this card stays in VOID and the opposing Power is unchanged. The IR therefore
+ * checks for 2 HAND cards before the discard.
+ *
+ * "If you do" needs the earlier text done in full: Reading B, USER-DECISION 2026-11-04 (discussion
+ * 10 item 3), on the inference that the phrase is [After doing so] (301.38.a). The head judge has
+ * not ruled the phrase, and discussion 10 is still listed ESCALATE-OPEN, so the clause stays
+ * provisional.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
@@ -37,6 +41,7 @@ import {
   sequence,
   source,
   step,
+  trigger,
 } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
@@ -44,7 +49,8 @@ import type { EffectIR } from '../ir';
 export const CARD_NO = asCardNo('BP01-007');
 
 // 09: RESOLVED (rulebook 304.1 plus head-judge rulings).
-// 10: item 3 "If you do" follows Reading B (user decision of 2026-11-04, closed).
+// 10: ESCALATE-OPEN on the board; item 3 ("If you do") is Reading B by USER-DECISION
+// 2026-11-04: the next step runs only if the earlier one was done in full (301.38.a).
 export const RULE_DECLARATION = declareRules({
   rules: [
     { key: asRuleKey('304.1.a'), reviewedHash: 'd1cde41a6928' }, // optional trigger
@@ -76,5 +82,6 @@ export function script(): EffectIR {
         null,
       ),
     ),
+    trigger('this-card-enters-void', 'VOID', undefined, { fromArea: 'RETREAT' }),
   );
 }

@@ -6,9 +6,15 @@
  *   TRIG【FIELD/ONCE PER TURN】:When your character wins the fight, you may swap this card in
  *   the field and that character.
  *
- * The script swaps this card with the character the trigger pinned down (the one that won the
- * fight). The interpreter runs the swap, which counts as moving (301.18.d) and is refused when
- * either card is protected from moving (301.18.h). The once-per-turn limit is a use limit, not part of the IR.
+ * One clause: TRIG FIELD, once per turn (own-character-wins-fight, FIELD, another character).
+ *
+ * "Your character" is another of the player's characters: this card cannot swap with itself. A
+ * defender that wins the fight counts as well as an attacker (USER-DECISION via mhrdecklab, RS-039).
+ * Both Lose has no winner, and an attack on a weakness is not a fight.
+ *
+ * The effect is optional (304.1.a). The two cards exchange positions with their states and attached
+ * cards (301.18.a to 301.18.c). Both count as moving (301.18.d), so the swap is refused when either
+ * card is prevented from moving (301.18.h).
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
@@ -18,6 +24,7 @@ import {
   source,
   subject,
   swap,
+  trigger,
 } from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
@@ -42,5 +49,7 @@ export function script(): EffectIR {
   return effect(
     CARD_NO,
     optional(swap(source(), subject())),
+    trigger('own-character-wins-fight', 'FIELD', undefined, { otherThanSource: true }),
+    { oncePerTurn: true },
   );
 }
