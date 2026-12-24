@@ -747,3 +747,45 @@ describe("partial marker", () => {
     }
   });
 });
+
+describe("SP01-041 and SP01-068 look for a Machine in the same places", () => {
+  type Conditional = Extract<EffectOp, { kind: "conditional" }>;
+  /** Every place the Machine check reads, in order, with what runs when it finds one. */
+  function machineChecks(op: EffectOp | null | undefined): Conditional[] {
+    if (op === null || op === undefined) return [];
+    if (op.kind === "sequence") return op.steps.flatMap((s) => machineChecks(s.op));
+    if (op.kind !== "conditional") return [];
+    const own =
+      op.condition.kind === "have" && op.condition.filter.feature === "Machine" ? [op] : [];
+    return [...own, ...machineChecks(op.then), ...machineChecks(op.otherwise)];
+  }
+  const checksOf = (cardNo: string, clause: number): Conditional[] => {
+    const script = Object.entries(CARD_SCRIPTS).find(([key]) => key === cardNo)?.[1];
+    return script === undefined ? [] : machineChecks(scriptClauses(script)[clause]?.op);
+  };
+  const places = (checks: readonly Conditional[]): unknown[] =>
+    checks.map(({ condition: c }) => (c.kind === "have" ? [c.side, c.area, c.min, c.max] : []));
+
+  it.each([
+    ["SP01-041", 0, "prune"],
+    ["SP01-068", 1, "cover"],
+  ])("%s reads both FIELDs, then the Attached Cards of both (301.25.k)", (cardNo, clause, kind) => {
+    const checks = checksOf(cardNo, clause);
+    expect(places(checks)).toEqual([
+      ["self", "FIELD", 1, null],
+      ["opponent", "FIELD", 1, null],
+      ["self", "ATTACHED", 1, null],
+      ["opponent", "ATTACHED", 1, null],
+    ]);
+    // One Machine in any of the places is enough, and with none nothing runs.
+    expect(checks.map((op) => op.then.kind)).toEqual([kind, kind, kind, kind]);
+    expect(checks.at(-1)?.otherwise).toBeNull();
+  });
+
+  it("only SP01-068 prints \"except this card\"", () => {
+    const excepts = (cardNo: string, clause: number): boolean[] =>
+      checksOf(cardNo, clause).map(({ condition: c }) => c.kind === "have" && c.filter.exceptSource === true);
+    expect(excepts("SP01-041", 0)).toEqual([false, false, false, false]);
+    expect(excepts("SP01-068", 1)).toEqual([true, true, true, true]);
+  });
+});
