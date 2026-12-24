@@ -22,10 +22,14 @@
  * Clause 1. Fires when a Web character of the player enters VOID, from any area (USER-DECISION via
  * mhrdecklab, RS-059). Optional (304.1.a): the player may prune this card, whether it is a character
  * or an attached card on the FIELD. If that was done, "that character" is placed onto the BATTLE, in
- * the area the player names. If it has Lv4 or above the player also discards 1 HAND card. That
- * sentence has no "If you do" of its own, so the discard is done also when the BATTLE has no room,
- * and the placement also when the HAND is empty (304.1.d). The Lv is asked first in the script, with
- * the same answer: the printed Lv does not change when the character is placed.
+ * the area the player names. If it has Lv4 or above the player also discards 1 HAND card.
+ *
+ * The effect is not offered when the BATTLE has no area for that character as it enters VOID, unless
+ * this card itself stands in that BATTLE, because pruning it frees its area (USER-DECISION, provisional:
+ * read from the mhrdecklab Sandbox, no ruling). If the BATTLE fills up while the effect waits, using it
+ * places nothing. The discard has no "If you do" of its own, so it is done then too, and the placement
+ * is done also when the HAND is empty (304.1.d). The Lv is asked first in the script, with the same
+ * answer: the printed Lv does not change when the character is placed.
  *
  * Several Web characters entering VOID together give one offer each; the effect can be used once,
  * because using it prunes this card (USER-DECISION via mhrdecklab, RS-090).

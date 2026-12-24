@@ -12,8 +12,9 @@
  * Fires when this card goes from the RETREAT to VOID, whoever pruned it. It does not fire from any
  * other area. The effect is optional (304.1.a): two HAND cards are discarded and, only if that was done
  * in full, this card is placed face-up on the player's field, BATTLE or BASE (302.1.a), and the opposing
- * FRONT character gets Power-1000 until the end of the turn. The text names no spot, so the player
- * chooses a free lane or the BASE.
+ * FRONT character gets Power-1000 until the end of the turn. Those two are independent parts of one
+ * "If you do", so the Power is lowered also when the FIELD has no room (304.1.d). The text names no
+ * spot, so the player chooses a free lane or the BASE.
  *
  * The discard is a cost that must be paid in full (USER-DECISION 2026-11-13, FAQ F-29), overriding
  * the "do as much as you can" default for counted discards. With fewer than 2 cards in the HAND
@@ -76,8 +77,12 @@ export function script(): EffectIR {
         { kind: 'have', side: 'self', area: 'HAND', filter: ANY_CARD, min: 2, max: null },
         sequence(
           step(discard(select('self', 'HAND', ANY_CARD, 2))),
-          ifDone(relocate(source(), { side: 'self', area: 'FIELD', faceDown: false })),
-          ifDone(power(select('opponent', 'FRONT', characters()), -1000)),
+          ifDone(
+            sequence(
+              step(relocate(source(), { side: 'self', area: 'FIELD', faceDown: false })),
+              step(power(select('opponent', 'FRONT', characters()), -1000)),
+            ),
+          ),
         ),
         null,
       ),
