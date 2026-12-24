@@ -10,21 +10,43 @@
  *   ACTI【HAND】:You discard this card in HAND. If you do, you move 1 of your set cards from BASE
  *   back to your HAND.
  *
- * Event tag: follows-host-to-retreat, RETREAT. A script carries one trigger, so this is the first
- * printed clause (TRIG). It fires only when this card follows its host into the RETREAT, not when
- * it is retreated alone. The mandatory placement takes one own Web character of printed Lv3 or
- * below (a Lv4 or non-Web character is not legal) face up into the BASE. The IR has no
- * either-area source, so the RETREAT is used when it holds a legal character and the VOID
- * otherwise; the player's choice between the two areas when both hold one is not modelled. None
- * in either area is not done. The ACTI【HAND】 clause (discard this card, move a set card from
- * BASE to HAND) is not modelled and stays on the manual path, so the card badges partial.
+ * Two clauses in printed order (a multi-clause script, read through `scriptClauses`):
  *
- * Printed Lv is read for the bound; `effective-power-lv-basis` is UNRULED. No ruling is specific to
- * this card.
+ *   0  TRIG RETREAT  (follows-host-to-retreat, RETREAT)
+ *   1  ACTI HAND     (activate, HAND)
+ *
+ * Clause 0 keeps its position, so an address recorded for it still names it. It starts only when
+ * this card follows its host into the RETREAT, not when it is retreated alone. The text has no
+ * "may", so the placement is mandatory (304.1.b): one own Web character of Lv3 or below goes face-up
+ * into the BASE. The player picks it from the RETREAT and the VOID together (`areas`). With none in
+ * either area nothing is placed (304.1.d).
+ *
+ * Clause 1: this card is discarded from the HAND (301.15.a) and, only if that was done, the player
+ * moves 1 own set (face-down, 301.13.a) card from the BASE to the HAND. No limit is printed. With no
+ * set card in the BASE the discard stands.
+ *
+ * "If you do" needs the earlier text done in full: Reading B, USER-DECISION 2026-11-04 (discussion 10
+ * item 3), on the inference that the phrase is [After doing so] (301.38.a). The head judge has not
+ * ruled the phrase.
+ *
+ * Open reading (UNRULED, engine reading `effective-power-lv-basis`): the Lv is the printed Lv. No
+ * community ruling is specific to this card.
  */
 
 import { asCardNo, asRuleKey } from '@mhr/core';
-import { characters, conditional, effect, relocate, select, trigger } from '../combinators';
+import {
+  ANY_CARD,
+  characters,
+  discard,
+  effect,
+  ifDone,
+  relocate,
+  select,
+  sequence,
+  source,
+  step,
+  trigger,
+} from '../combinators';
 import { declareRules } from '../declaration';
 import type { EffectIR } from '../ir';
 
@@ -35,6 +57,10 @@ export const RULE_DECLARATION = declareRules({
     { key: asRuleKey('304.1.b'), reviewedHash: '8c3ab46e7230' }, // mandatory trigger
     { key: asRuleKey('301.25.a'), reviewedHash: 'c2f486b7c72e' }, // attached card
     { key: asRuleKey('304.1.d'), reviewedHash: '7986869359ce' }, // resolve to the greatest extent
+    { key: asRuleKey('201.10.f.2'), reviewedHash: 'cd3f45d43dbb' }, // activated effect
+    { key: asRuleKey('301.15.a'), reviewedHash: '2148fe594165' }, // discard places the card in RETREAT
+    { key: asRuleKey('301.13.a'), reviewedHash: 'ece044bdbe4a' }, // a set card is a face-down card in the BASE
+    { key: asRuleKey('301.38.a'), reviewedHash: '35e8b25aa5b6' }, // "if you do" needs the earlier text resolved in full
   ],
   rulings: [],
 });
@@ -42,16 +68,31 @@ export const RULE_DECLARATION = declareRules({
 /** The characters placed: Lv3 or below with Web in the features. */
 const smallWeb = characters({ feature: 'Web', lvMax: 3 });
 
-/** The effect's IR. */
-export function script(): EffectIR {
-  const toBase = { side: 'self', area: 'BASE', faceDown: false } as const;
-  return effect(
-    CARD_NO,
-    conditional(
-      { kind: 'have', side: 'self', area: 'RETREAT', filter: smallWeb, min: 1, max: null },
-      relocate(select('self', 'RETREAT', smallWeb), toBase),
-      relocate(select('self', 'VOID', smallWeb), toBase),
+/** The two clauses' IR, in printed order. */
+export function script(): readonly [EffectIR, EffectIR] {
+  const fromRetreatOrVoid = {
+    ...select('self', 'RETREAT', smallWeb),
+    areas: ['RETREAT', 'VOID'],
+  } as ReturnType<typeof select>;
+  return [
+    effect(
+      CARD_NO,
+      relocate(fromRetreatOrVoid, { side: 'self', area: 'BASE', faceDown: false }),
+      trigger('follows-host-to-retreat', 'RETREAT'),
     ),
-    trigger('follows-host-to-retreat', 'RETREAT'),
-  );
+    effect(
+      CARD_NO,
+      sequence(
+        step(discard(source())),
+        ifDone(
+          relocate(select('self', 'BASE', { ...ANY_CARD, faceDown: true }), {
+            side: 'self',
+            area: 'HAND',
+            faceDown: false,
+          }),
+        ),
+      ),
+      trigger('activate', 'HAND'),
+    ),
+  ];
 }
