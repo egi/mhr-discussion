@@ -25,11 +25,14 @@
  * BASE is flipped with `flip-toggle` (user decision K8, answer A, recorded in
  * 17.5.2.1-CHECKPOINTS.md): the Characters turn face-down first and the cards that were
  * face-down when the effect started flip face-up second (301.2.a.2), a Character turned down by
- * this effect is not turned up again, and a UNIQUE Face-Down Card that the rules forbid face-up
- * stays face-down (301.22.d; the reveal is not modelled). Which BASE cards "your BASE" covers:
- * discussion 07 settles that an opponent's card placed into your BASE is a card you control, so
- * the controller reading applies (tier: RESOLVED, rulebook 301.4 and the EN card text, with
- * head-judge statements in the chat). A flipped card is not entering the field (discussion 30,
+ * this effect is not turned up again, and a [UNIQUE] Face-Down Card that the rules forbid face-up
+ * stays face-down (301.22.d; the reveal is not modelled). When two or more face-down copies of one
+ * [UNIQUE] name would turn face-up, the player chooses which one does and the others stay
+ * face-down (USER-DECISION 2026-12-25, provisional, no head-judge ruling, no discussion; 305.6.a,
+ * 301.22.d). Which BASE cards "your BASE" covers: discussion 07 settles that an opponent's card
+ * placed into your BASE is a card you control, so the controller reading applies (tier: RESOLVED,
+ * rulebook 301.4 and the EN card text, with head-judge statements in the chat). A flipped card is
+ * not entering the field (discussion 30,
  * HEAD-JUDGE, FAQ F-11), so a flip fires no enters-field event of its own.
  *
  * Clause 1. The placement made by clause 0 is the card entering the field, so this TRIG fires
