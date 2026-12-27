@@ -52,11 +52,11 @@ describe('parseBoard', () => {
     expect(rows.get('32')?.mark).toBe('HEAD-JUDGE');
     expect(rows.get('08')?.mark).toBe('WITHHELD');
     expect(rows.get('10')?.mark).toBe('ESCALATE-OPEN');
-    expect(rows.get('06')?.mark).toBe('ESCALATE');
+    expect(rows.get('06')?.mark).toBe('HEAD-JUDGE');
   });
   it('parses a USER-DECISION row', () => {
-    const text = real.replace(/^(\| *6 *\|[^|]*\|) *ESCALATE[^|]*\|/m, '$1 USER-DECISION (owner call) |');
-    expect(parseBoard(text).get('06')?.mark).toBe('USER-DECISION');
+    const text = real.replace(/^(\| *10 *\|[^|]*\|) *ESCALATE[^|]*\|/m, '$1 USER-DECISION (owner call) |');
+    expect(parseBoard(text).get('10')?.mark).toBe('USER-DECISION');
   });
   it('throws BOARD_UNREADABLE without a header', () => {
     expect(() => parseBoard('no table here')).toThrow(/header/);
