@@ -77,3 +77,13 @@ targetRules = ["signed-url-query"]
 paths = ['''^packages/core/src/cards/schema\.test\.ts$''']
 regexTarget = "match"
 regexes = ['''https://cdn\.example\.test/''']
+
+# One published commit of the dispute validator test holds two invented phone
+# numbers that prove such numbers are rejected. The file no longer contains them.
+[[allowlists]]
+description = "check-disputes.test.mjs: invented phone numbers in history"
+condition = "AND"
+targetRules = ["phone-id"]
+paths = ['''^scripts/check-disputes\.test\.mjs$''']
+regexTarget = "match"
+regexes = ['''^[^0-9A-Za-z]\+?6281234567(?:89|890)[^0-9]$''']
