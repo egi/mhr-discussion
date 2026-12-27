@@ -1,0 +1,131 @@
+{
+  "key": "06",
+  "discussion": "06",
+  "tier": "HEAD-JUDGE",
+  "basis": [
+    "head-judge",
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "303.2.a.4.3.2.2",
+    "303.2.a.4.3.1.6"
+  ],
+  "cards": [
+    "BP01-033",
+    "SD03-013",
+    "BP01-062",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "battle",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p0",
+        "zone": "BACK",
+        "cardNo": "BP01-033"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "BP01-062"
+      },
+      {
+        "player": "p1",
+        "zone": "WING",
+        "cardNo": "SD01-013",
+        "slot": "wing-0"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "A retarget does not fire \"when attacks\" again",
+      "question": "After an attacker has to choose a new target, does a \"when your Character attacks\" trigger fire a second time? The board uses Covering Fire War Machine.",
+      "situation": "The turn player attacks the opponent's FRONT Character, Freedom Will Captain America (BP01-062), with Hero File Falcon (SD03-013), while Covering Fire War Machine (BP01-033) stands in BACK. The opponent then uses Freedom Will's COUNTER ability, which moves it from BATTLE to BASE. The first target is no longer valid, and it becomes invalid through that ability, not through a counter call.",
+      "answer": "No. A \"when attacks\" trigger fires when the attack is declared. Choosing a new target after the first one became invalid only repeats the choice of target; it is not a new declaration. Covering Fire does not fire again.",
+      "verdict": "Legal: the attacker may choose Hero File Hulk (SD01-013) as the new target, Covering Fire has fired once, and the attack now aims at the new target.",
+      "steps": [
+        "The turn player declares an attack with the FRONT Character on the opponent's FRONT Character.",
+        "Covering Fire's trigger fires once; choose which opposing Character takes the Power reduction.",
+        "The opponent activates Freedom Will's COUNTER ability, moving it out of BATTLE, so the first target is no longer valid.",
+        "The attacker chooses a new target: the opponent's Hero File Hulk in the WING area."
+      ]
+    },
+    "id": {
+      "title": "Retarget tidak memicu \"saat menyerang\" lagi",
+      "question": "Setelah penyerang harus memilih target baru, apakah trigger \"saat Character-mu menyerang\" aktif untuk kedua kalinya? Papan ini memakai Covering Fire War Machine.",
+      "situation": "Pemain giliran menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013), sementara Covering Fire War Machine (BP01-033) berada di BACK. Lawan lalu memakai kemampuan COUNTER milik Freedom Will, yang memindahkannya dari BATTLE ke BASE. Target pertama tidak lagi sah, dan itu terjadi lewat kemampuan tersebut, bukan lewat counter call.",
+      "answer": "Tidak. Trigger \"saat menyerang\" aktif ketika serangan dideklarasikan. Memilih target baru setelah target pertama tidak sah hanya mengulang pemilihan target; itu bukan deklarasi baru. Covering Fire tidak aktif lagi.",
+      "verdict": "Sah: penyerang boleh memilih Hero File Hulk (SD01-013) sebagai target baru, Covering Fire sudah aktif satu kali, dan serangan kini mengarah ke target baru.",
+      "steps": [
+        "Pemain giliran mendeklarasikan serangan dengan Character FRONT ke Character FRONT lawan.",
+        "Trigger Covering Fire aktif satu kali; pilih Character lawan yang menerima pengurangan Power.",
+        "Lawan mengaktifkan kemampuan COUNTER milik Freedom Will, memindahkannya keluar dari BATTLE, sehingga target pertama tidak lagi sah.",
+        "Penyerang memilih target baru: Hero File Hulk milik lawan di area WING."
+      ]
+    }
+  },
+  "line": [
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "declare-attack",
+          "player": "p0",
+          "attacker": "front",
+          "targetPlayer": "p1",
+          "targetSlot": "front"
+        }
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "resolve",
+      "picks": [
+        10
+      ]
+    },
+    {
+      "kind": "activate",
+      "iid": 9
+    },
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "declare-attack",
+          "player": "p0",
+          "attacker": "front",
+          "targetPlayer": "p1",
+          "targetSlot": "wing-0"
+        }
+      },
+      "hintShown": false
+    }
+  ],
+  "expected": {
+    "verdict": "legal",
+    "ruleKey": "303.2.a.4.3.2.2",
+    "result": [
+      {
+        "check": "fired",
+        "cardNo": "BP01-033",
+        "times": 1
+      },
+      {
+        "check": "attack-target",
+        "attacker": "SD03-013",
+        "target": "SD01-013"
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "key": "01",
+  "discussion": "01",
+  "tier": "RESOLVED",
+  "basis": [
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "303.2.a.5.2.1.1",
+    "303.2.a.4.3.2.3.1.1"
+  ],
+  "cards": [
+    "SD03-001",
+    "SD01-012",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "action",
+    "activePlayerId": "p1",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD01-012"
+      },
+      {
+        "player": "p0",
+        "zone": "WING",
+        "cardNo": "SD01-012",
+        "slot": "wing-0"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD03-001"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD03-001"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "SD01-013"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "Counter call limit in one Counter Phase",
+      "question": "How many counter calls may a player make in a single Counter Phase?",
+      "situation": "It is the turn player's turn and the Counter Phase has begun. The opponent holds two copies of Supreme Watcher Captain America (SD03-001) in hand, and their BACK area and second WING area are empty.",
+      "answer": "Each player may make one counter call in the Battle Phase and one in the Counter Phase. A second counter call in the same Counter Phase is not allowed.",
+      "verdict": "Illegal: the first counter call is accepted and the second one in the same Counter Phase is refused.",
+      "steps": [
+        "The turn player ends the Action Phase.",
+        "The turn player ends the Battle Phase, so the Counter Phase begins.",
+        "The opponent counter-calls Supreme Watcher Captain America (SD03-001) into BACK, retreating one card as the cost.",
+        "The turn player passes.",
+        "The opponent tries to counter-call the second Supreme Watcher Captain America into the second WING area."
+      ]
+    },
+    "id": {
+      "title": "Batas counter call dalam satu Counter Phase",
+      "question": "Berapa kali seorang pemain boleh melakukan counter call dalam satu Counter Phase?",
+      "situation": "Sekarang giliran pemain giliran dan Counter Phase sudah dimulai. Lawan memegang dua kartu Supreme Watcher Captain America (SD03-001) di tangan, dan area BACK serta WING kedua miliknya kosong.",
+      "answer": "Setiap pemain boleh melakukan satu counter call di Battle Phase dan satu di Counter Phase. Counter call kedua di Counter Phase yang sama tidak diperbolehkan.",
+      "verdict": "Ditolak: counter call pertama diterima, counter call kedua di Counter Phase yang sama ditolak.",
+      "steps": [
+        "Pemain giliran mengakhiri Action Phase.",
+        "Pemain giliran mengakhiri Battle Phase, sehingga Counter Phase dimulai.",
+        "Lawan melakukan counter call Supreme Watcher Captain America (SD03-001) ke BACK, dengan me-retreat satu kartu sebagai biayanya.",
+        "Pemain giliran melewatkan (pass).",
+        "Lawan mencoba melakukan counter call Supreme Watcher Captain America kedua ke area WING kedua."
+      ]
+    }
+  },
+  "line": [
+    {
+      "kind": "act",
+      "action": {
+        "kind": "declare-phase-end"
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "act",
+      "action": {
+        "kind": "declare-phase-end"
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "call",
+          "player": "p0",
+          "iid": 9,
+          "to": "back",
+          "retreat": [
+            0
+          ]
+        }
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "act",
+      "action": {
+        "kind": "pass",
+        "player": "p1"
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "call",
+          "player": "p0",
+          "iid": 10,
+          "to": "wing-1",
+          "retreat": [
+            0
+          ]
+        }
+      },
+      "hintShown": false
+    }
+  ],
+  "expected": {
+    "verdict": "illegal",
+    "ruleKey": "303.2.a.5.2.1.1"
+  }
+}

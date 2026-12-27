@@ -1,0 +1,141 @@
+{
+  "key": "03",
+  "discussion": "03",
+  "tier": "RESOLVED",
+  "basis": [
+    "rulebook",
+    "card-text"
+  ],
+  "ruleKeys": [
+    "304.1.d",
+    "304.1.g"
+  ],
+  "cards": [
+    "BP01-001",
+    "BP01-099",
+    "SD02-013",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "action",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD02-013"
+      },
+      {
+        "player": "p0",
+        "zone": "WING",
+        "cardNo": "SD02-013",
+        "slot": "wing-0"
+      },
+      {
+        "player": "p0",
+        "zone": "WING",
+        "cardNo": "SD02-013",
+        "slot": "wing-1"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "BP01-001"
+      },
+      {
+        "player": "p1",
+        "zone": "BACK",
+        "cardNo": "BP01-099"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD01-013"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD01-013"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "Both triggers resolve after the first card is pruned",
+      "question": "The turn player calls Antimatter Iron Man and prunes the opponent's Pym Arrow Hawkeye. Can Hawkeye's own trigger still resolve and prune Iron Man?",
+      "situation": "The turn player retreats three Characters to call Antimatter Iron Man (BP01-001) into BACK. The opponent has Pym Arrow Hawkeye (BP01-099) in BACK and two Hero File Hulk (SD01-013) in hand, enough to pay Hawkeye's discard.",
+      "answer": "Yes. Both triggers resolve, the turn player's first. Iron Man prunes Hawkeye, and Hawkeye's trigger still resolves as far as it can, so it prunes Iron Man as well. Only the discard is a cost; pruning is part of the effect.",
+      "verdict": "Legal: both effects resolve, and Iron Man and Hawkeye both end in the Void.",
+      "steps": [
+        "Call Antimatter Iron Man from hand into BACK, retreating the FRONT and both WING Characters as the cost.",
+        "Let the queued effects resolve in order: Iron Man's effect first, then Hawkeye's."
+      ]
+    },
+    "id": {
+      "title": "Kedua trigger tetap resolve setelah kartu pertama di-prune",
+      "question": "Pemain giliran memanggil Antimatter Iron Man dan me-prune Pym Arrow Hawkeye milik lawan. Apakah trigger Hawkeye sendiri masih bisa resolve dan me-prune Iron Man?",
+      "situation": "Pemain giliran me-retreat tiga Character untuk memanggil Antimatter Iron Man (BP01-001) ke BACK. Lawan punya Pym Arrow Hawkeye (BP01-099) di BACK dan dua Hero File Hulk (SD01-013) di tangan, cukup untuk membayar discard milik Hawkeye.",
+      "answer": "Ya. Kedua trigger resolve, dimulai dari pemain giliran. Iron Man me-prune Hawkeye, lalu trigger Hawkeye tetap resolve sejauh yang bisa dilakukan, sehingga Iron Man ikut di-prune. Hanya discard yang menjadi biaya; prune adalah bagian dari efek.",
+      "verdict": "Sah: kedua efek resolve, dan Iron Man serta Hawkeye sama-sama berakhir di Void.",
+      "steps": [
+        "Panggil Antimatter Iron Man dari tangan ke BACK, dengan me-retreat Character di FRONT dan kedua WING sebagai biaya.",
+        "Biarkan efek yang antre resolve berurutan: efek Iron Man dulu, lalu efek Hawkeye."
+      ]
+    }
+  },
+  "line": [
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "call",
+          "player": "p0",
+          "iid": 10,
+          "to": "back",
+          "retreat": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "resolve",
+      "picks": []
+    }
+  ],
+  "expected": {
+    "verdict": "legal",
+    "ruleKey": "304.1.d",
+    "result": [
+      {
+        "check": "card",
+        "cardNo": "BP01-099",
+        "seat": "p1",
+        "zone": "VOID",
+        "faceDown": false
+      },
+      {
+        "check": "card",
+        "cardNo": "BP01-001",
+        "seat": "p0",
+        "zone": "VOID",
+        "faceDown": false
+      },
+      {
+        "check": "fired",
+        "cardNo": "BP01-001",
+        "times": 1
+      },
+      {
+        "check": "fired",
+        "cardNo": "BP01-099",
+        "times": 1
+      }
+    ]
+  }
+}

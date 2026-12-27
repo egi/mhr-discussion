@@ -1,0 +1,97 @@
+{
+  "key": "07",
+  "discussion": "07",
+  "tier": "RESOLVED",
+  "basis": [
+    "rulebook",
+    "card-text",
+    "head-judge"
+  ],
+  "ruleKeys": [
+    "301.4.a",
+    "301.22.c"
+  ],
+  "cards": [
+    "SP01-061",
+    "BP01-001",
+    "BP01-099"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "action",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SP01-061"
+      },
+      {
+        "player": "p0",
+        "zone": "BASE",
+        "cardNo": "BP01-001",
+        "faceDown": true,
+        "owner": "p1"
+      },
+      {
+        "player": "p0",
+        "zone": "BASE",
+        "cardNo": "BP01-099"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "Mr. Negative flips enemy-owned cards in your BASE",
+      "question": "Does the flip of Spider-Archenemy Mr. Negative reach a card in your BASE that your opponent owns?",
+      "situation": "The turn player holds Spider-Archenemy Mr. Negative (SP01-061) in hand. Their BASE holds a face-down Antimatter Iron Man (BP01-001) that the opponent owns, and a face-up Pym Arrow Hawkeye (BP01-099).",
+      "answer": "Yes. The effect flips your cards in BASE, and a card is yours while it stands in your field, whoever owns it. The enemy-owned card is flipped too, and it keeps its owner.",
+      "verdict": "Legal: Antimatter Iron Man turns face-up and stays in the turn player's BASE, owned by the opponent. Pym Arrow Hawkeye turns face-down, and its trigger does not fire.",
+      "steps": [
+        "Activate Spider-Archenemy Mr. Negative (SP01-061) from hand; it flips every card in your BASE."
+      ]
+    },
+    "id": {
+      "title": "Mr. Negative juga membalik kartu milik lawan di BASE-mu",
+      "question": "Apakah flip dari Spider-Archenemy Mr. Negative mengenai kartu di BASE-mu yang dimiliki lawan?",
+      "situation": "Pemain giliran memegang Spider-Archenemy Mr. Negative (SP01-061) di tangan. BASE-nya berisi Antimatter Iron Man (BP01-001) tertutup yang dimiliki lawan, dan Pym Arrow Hawkeye (BP01-099) terbuka.",
+      "answer": "Ya. Efeknya membalik kartu-mu di BASE, dan sebuah kartu adalah milikmu selama berada di field-mu, siapa pun pemiliknya. Kartu milik lawan ikut terbalik, dan pemiliknya tetap sama.",
+      "verdict": "Sah: Antimatter Iron Man menjadi terbuka dan tetap di BASE pemain giliran, dimiliki lawan. Pym Arrow Hawkeye menjadi tertutup, dan triggernya tidak aktif.",
+      "steps": [
+        "Aktifkan Spider-Archenemy Mr. Negative (SP01-061) dari tangan; efeknya membalik semua kartu di BASE-mu."
+      ]
+    }
+  },
+  "line": [
+    {
+      "kind": "activate",
+      "iid": 7
+    }
+  ],
+  "expected": {
+    "verdict": "legal",
+    "ruleKey": "301.4.a",
+    "result": [
+      {
+        "check": "card",
+        "cardNo": "BP01-001",
+        "seat": "p0",
+        "zone": "BASE",
+        "faceDown": false,
+        "owner": "p1"
+      },
+      {
+        "check": "card",
+        "cardNo": "BP01-099",
+        "seat": "p0",
+        "zone": "BASE",
+        "faceDown": true
+      },
+      {
+        "check": "fired",
+        "cardNo": "BP01-099",
+        "times": 0
+      }
+    ]
+  }
+}
