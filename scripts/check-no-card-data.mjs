@@ -3,11 +3,11 @@
 // Plain Node, no dependencies. `--self-test` proves the detector flags a violating sample
 // and spares a clean one.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FORBIDDEN = ['text.en.json', 'data/cards', 'janime', 'marvelherorush'];
+import { FORBIDDEN } from './card-text-matcher.mjs';
 const NODE_IMPORT = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)['"]node:/;
 
 /** Exempt from the node: import rule (tests and the vitest config run under Node). */
@@ -58,7 +58,9 @@ function main() {
     return;
   }
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const files = walk(join(root, 'packages'), []);
+  // The dispute records hold prose, so they are scanned too.
+  const scanned = [join(root, 'packages'), join(root, 'presets')].filter((dir) => existsSync(dir));
+  const files = scanned.flatMap((dir) => walk(dir, []));
   const violations = [];
   for (const file of files) {
     const rel = relative(root, file);
@@ -67,7 +69,7 @@ function main() {
       violations.push(`${rel}:${v.line} ${v.reason}`);
     }
   }
-  console.log(`scanned ${files.length} files under packages/`);
+  console.log(`scanned ${files.length} files under packages/ and presets/`);
   if (violations.length > 0) {
     console.error(`NO_CARD_DATA_VIOLATION\n${violations.join('\n')}`);
     process.exit(1);

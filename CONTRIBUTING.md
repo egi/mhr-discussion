@@ -46,6 +46,21 @@ The maintainer updates the private research notes first, then writes the public 
 
 There is no automated converter. A scripted sanitiser is not part of this project.
 
+## Dispute records
+
+`presets/` holds one JSON record per dispute that the simulator can load as a ready-made board. A record sits next to the ruling it comes from and is named `<key>.json`, where the key is the discussion number (`01`) or `<discussion>-<item>` for one item of a multi-item discussion (`13-2`, `10-3`).
+
+Every record carries `key`, `discussion`, an optional `item`, `tier`, `basis`, `ruleKeys` (the first is the rule the simulator shows as the citation), `cards` (card numbers only, never names or card text), `board` and `text`.
+
+- **Both languages.** `text` has an `en` and an `id` block and both are required. The titles, questions, situations, answers, expected-verdict sentences, reading texts and the recorded-line steps are written in each record, in English and in Bahasa Indonesia. The simulator keeps none of them. Where the two differ, the English wins. Free prose has no length cap.
+- **Settled records** (`tier` is `RESOLVED` or `HEAD-JUDGE`, equal to the board mark) add `line` (the recorded inputs) and `expected` (`verdict`, `ruleKey` and, for a legal line, `result`: the board the line must end on). `text` adds `answer`, `verdict` and `steps`, one plain sentence per input of `line`. An illegal record has no `result`; a legal one must have it. There is no `absent` field: write a `fired` check with `times: 0`.
+- **Open records** (`tier` is `ESCALATE`, `ESCALATE-OPEN`, or `USER-DECISION` when the discussion Status line states that item as a user decision) add `readings` (at least two sources, each a public discussion number and a rule key), `defaultReading` (the 1-based reading the engine plays provisionally), `switch` (`null`, or `"10.3"` for the one record that has a reading selector) and `disputedStep`. An open record has no `expected` and no `line`, and its reading texts are neutral: they never say ruled, settled or official.
+- **`disputedStep`** says how the simulator finds the log row the dispute is about. `{ "kind": "open-item", "ruling": "10.3" }` is valid only on the `10.3` switch record. `{ "kind": "line", "inputs": [...] }` is the moves from `board` up to and including the disputed step (the last input is that step); it matches only while the player's own moves start with exactly these inputs. `{ "kind": "none" }` means the step cannot be located reliably, and the record then ships without an amber verdict tag. A step is never located by a rule key.
+- **Status comes from the board.** A record never stores a status. CI reads the mark in `discussions/00-README.md` and rejects a record whose tier disagrees.
+- **Nothing private.** No chat line references, member identifiers, phone numbers, handles or verbatim card text. `pnpm check:disputes` and `pnpm check:data` reject them.
+
+A contributor needs no change outside this repository, except the simulator's generated output and id ledger, which `pnpm disputes:build` regenerates. The simulator replays every settled record against its engine before it ships.
+
 ## Errata
 
 Errata entries live in `errata/` (see `errata/TEMPLATE.md`) and are indexed in `ERRATA.md`. Entries are immutable: a correction is a new entry, never an edit. `scripts/check-errata.mjs` enforces this against the base commit in CI.

@@ -16,7 +16,8 @@
     "check:errata": "bash scripts/check-errata-control.sh && node scripts/check-errata.mjs",
     "check:discussions": "node scripts/check-discussions.mjs --self-test && node scripts/check-discussions.mjs",
     "report:consistency": "tsx scripts/consistency-report.ts",
-    "check:community": "pnpm check:errata && pnpm check:discussions && pnpm report:consistency",
+    "check:disputes": "node scripts/check-disputes.mjs --self-test && node scripts/check-disputes.mjs",
+    "check:community": "pnpm check:errata && pnpm check:discussions && pnpm check:disputes && pnpm report:consistency",
     "check:privacy": "node scripts/check-denylist.mjs",
     "scan:history": "bash scripts/gitleaks-scan.sh history",
     "check:publish": "node scripts/check-publish-ready.mjs"
