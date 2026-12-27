@@ -1,0 +1,68 @@
+{
+  "key": "10-3",
+  "discussion": "10",
+  "item": 3,
+  "tier": "USER-DECISION",
+  "basis": [
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "301.38.a"
+  ],
+  "cards": [
+    "SD01-013",
+    "SD01-005"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "action",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-013"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-005"
+      },
+      {
+        "player": "p0",
+        "zone": "BASE",
+        "cardNo": "SD01-013"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "A partly done step before \"If you do\"",
+      "question": "When the step before an \"If you do\" clause is only partly done, does the step after it still run?",
+      "situation": "The turn player holds Hero Call Thor (SD01-005) and a Hero File Hulk (SD01-013) in hand. BASE holds one red card, so when Thor's effect asks to retreat 2 cards from BASE, only 1 of the 2 can be retreated, and the draw that follows depends on how that partial step is read."
+    },
+    "id": {
+      "title": "Langkah yang hanya sebagian selesai sebelum \"Jika dilakukan\"",
+      "question": "Ketika langkah sebelum klausa \"Jika dilakukan\" hanya sebagian selesai, apakah langkah sesudahnya tetap berjalan?",
+      "situation": "Pemain giliran memegang Hero Call Thor (SD01-005) dan Hero File Hulk (SD01-013) di tangan. BASE berisi satu kartu merah, sehingga ketika efek Thor meminta me-retreat 2 kartu dari BASE, hanya 1 dari 2 yang bisa di-retreat, dan penarikan kartu sesudahnya bergantung pada cara membaca langkah sebagian itu."
+    }
+  },
+  "readings": [
+    {
+      "reading": "A",
+      "discussion": "10",
+      "rule": "301.38.a"
+    },
+    {
+      "reading": "B",
+      "discussion": "10",
+      "rule": "301.38.a"
+    }
+  ],
+  "switch": "10.3",
+  "defaultReading": "B",
+  "disputedStep": {
+    "kind": "open-item",
+    "ruling": "10.3"
+  }
+}

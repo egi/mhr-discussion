@@ -1,0 +1,121 @@
+{
+  "key": "13-3",
+  "discussion": "13",
+  "item": 3,
+  "tier": "ESCALATE-OPEN",
+  "basis": [
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "303.2.a.4.3.2.2"
+  ],
+  "cards": [
+    "BP01-033",
+    "SD03-013",
+    "BP01-062",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "battle",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p0",
+        "zone": "BACK",
+        "cardNo": "BP01-033"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "BP01-062"
+      },
+      {
+        "player": "p1",
+        "zone": "WING",
+        "cardNo": "SD01-013",
+        "slot": "wing-0"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "Does a retarget open a fresh Counter Step?",
+      "question": "After the first target becomes invalid and the attacker chooses a new one, do both players get a new Counter Step before the attack is confirmed?",
+      "situation": "The turn player attacks the opponent's FRONT Character, Freedom Will Captain America (BP01-062), with Hero File Falcon (SD03-013). The opponent uses Freedom Will's COUNTER ability to move it out of BATTLE, so the first target is no longer valid, and the attacker chooses Hero File Hulk (SD01-013) in WING instead. The target becomes invalid through that ability, not through a counter call.",
+      "readings": [
+        "A retarget runs a new Counter Step, the opponent first, before the attack is confirmed.",
+        "A retarget goes straight on to confirmation; the Counter Step already taken is not repeated."
+      ]
+    },
+    "id": {
+      "title": "Apakah retarget membuka Counter Step baru?",
+      "question": "Setelah target pertama tidak sah dan penyerang memilih target baru, apakah kedua pemain mendapat Counter Step baru sebelum serangan dikonfirmasi?",
+      "situation": "Pemain giliran menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013). Lawan memakai kemampuan COUNTER milik Freedom Will untuk memindahkannya keluar dari BATTLE, sehingga target pertama tidak lagi sah, dan penyerang memilih Hero File Hulk (SD01-013) di WING sebagai gantinya. Target menjadi tidak sah lewat kemampuan itu, bukan lewat counter call.",
+      "readings": [
+        "Retarget menjalankan Counter Step baru, lawan lebih dulu, sebelum serangan dikonfirmasi.",
+        "Retarget langsung lanjut ke konfirmasi; Counter Step yang sudah berjalan tidak diulang."
+      ]
+    }
+  },
+  "readings": [
+    {
+      "discussion": "13",
+      "rule": "303.2.a.4.3.2.2"
+    },
+    {
+      "discussion": "13",
+      "rule": "303.2.a.4.3.2.2"
+    }
+  ],
+  "switch": null,
+  "defaultReading": 1,
+  "disputedStep": {
+    "kind": "line",
+    "inputs": [
+      {
+        "kind": "act",
+        "action": {
+          "kind": "structural",
+          "action": {
+            "kind": "declare-attack",
+            "player": "p0",
+            "attacker": "front",
+            "targetPlayer": "p1",
+            "targetSlot": "front"
+          }
+        },
+        "hintShown": false
+      },
+      {
+        "kind": "resolve",
+        "picks": [
+          10
+        ]
+      },
+      {
+        "kind": "activate",
+        "iid": 9
+      },
+      {
+        "kind": "act",
+        "action": {
+          "kind": "structural",
+          "action": {
+            "kind": "declare-attack",
+            "player": "p0",
+            "attacker": "front",
+            "targetPlayer": "p1",
+            "targetSlot": "wing-0"
+          }
+        },
+        "hintShown": false
+      }
+    ]
+  }
+}

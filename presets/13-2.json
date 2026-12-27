@@ -1,0 +1,97 @@
+{
+  "key": "13-2",
+  "discussion": "13",
+  "item": 2,
+  "tier": "ESCALATE-OPEN",
+  "basis": [
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "303.2.a.4.3.1.1"
+  ],
+  "cards": [
+    "BP01-033",
+    "SD03-013",
+    "BP01-062",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "battle",
+    "activePlayerId": "p0",
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p0",
+        "zone": "BACK",
+        "cardNo": "BP01-033"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "BP01-062"
+      },
+      {
+        "player": "p1",
+        "zone": "WING",
+        "cardNo": "SD01-013",
+        "slot": "wing-0"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "Is there a window before the attack target is chosen?",
+      "question": "Can a \"when this Character attacks\" effect be used before the target is chosen, or does it first fire once the attack is declared?",
+      "situation": "The turn player is about to attack with Hero File Falcon (SD03-013). Covering Fire War Machine (BP01-033) stands in BACK. The opponent has Freedom Will Captain America (BP01-062) in FRONT and Hero File Hulk (SD01-013) in WING.",
+      "readings": [
+        "No effect can be used before the target is chosen: the trigger fires at the declaration, after the target has been chosen.",
+        "A window exists before the target is chosen, in which a \"when this Character attacks\" effect could already be used."
+      ]
+    },
+    "id": {
+      "title": "Apakah ada jeda sebelum target serangan dipilih?",
+      "question": "Bisakah efek \"saat Character ini menyerang\" dipakai sebelum target dipilih, atau efek itu baru aktif setelah serangan dideklarasikan?",
+      "situation": "Pemain giliran akan menyerang dengan Hero File Falcon (SD03-013). Covering Fire War Machine (BP01-033) berada di BACK. Lawan punya Freedom Will Captain America (BP01-062) di FRONT dan Hero File Hulk (SD01-013) di WING.",
+      "readings": [
+        "Tidak ada efek yang bisa dipakai sebelum target dipilih: trigger aktif saat deklarasi, setelah target dipilih.",
+        "Ada jeda sebelum target dipilih, dan pada jeda itu efek \"saat Character ini menyerang\" sudah bisa dipakai."
+      ]
+    }
+  },
+  "readings": [
+    {
+      "discussion": "13",
+      "rule": "303.2.a.4.3.1.1"
+    },
+    {
+      "discussion": "13",
+      "rule": "303.2.a.4.3.1.1"
+    }
+  ],
+  "switch": null,
+  "defaultReading": 1,
+  "disputedStep": {
+    "kind": "line",
+    "inputs": [
+      {
+        "kind": "act",
+        "action": {
+          "kind": "structural",
+          "action": {
+            "kind": "declare-attack",
+            "player": "p0",
+            "attacker": "front",
+            "targetPlayer": "p1",
+            "targetSlot": "front"
+          }
+        },
+        "hintShown": false
+      }
+    ]
+  }
+}
