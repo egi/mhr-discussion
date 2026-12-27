@@ -18,6 +18,7 @@
     "turnNumber": 3,
     "phase": "action",
     "activePlayerId": "p1",
+    "deckFill": 0,
     "placements": [
       {
         "player": "p0",
@@ -99,7 +100,7 @@
         "action": {
           "kind": "call",
           "player": "p0",
-          "iid": 9,
+          "iid": 3,
           "to": "back",
           "retreat": [
             0
@@ -123,7 +124,7 @@
         "action": {
           "kind": "call",
           "player": "p0",
-          "iid": 10,
+          "iid": 4,
           "to": "wing-1",
           "retreat": [
             0

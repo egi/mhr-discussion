@@ -11,12 +11,16 @@
   ],
   "cards": [
     "SD01-013",
-    "SD01-005"
+    "SD01-005",
+    "SD03-013",
+    "SD01-012",
+    "SD03-012"
   ],
   "board": {
     "turnNumber": 3,
     "phase": "action",
     "activePlayerId": "p0",
+    "deckFill": 0,
     "placements": [
       {
         "player": "p0",
@@ -32,6 +36,61 @@
         "player": "p0",
         "zone": "BASE",
         "cardNo": "SD01-013"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-012"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-012"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-012"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "SD01-013"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD03-012"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD03-012"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD03-012"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD03-013"
+      },
+      {
+        "player": "p1",
+        "zone": "HAND",
+        "cardNo": "SD01-012"
       }
     ]
   },
