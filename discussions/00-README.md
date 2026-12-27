@@ -13,7 +13,7 @@ Citations written `L<n>` refer to a private chat export and cannot be re-checked
 | 3 | 03-antimatter-vs-pym-arrow.md | RESOLVED (304.1.c-e, 304.1.g, card text) | Both triggers resolve, turn player first |
 | 4 | 04-swap-vs-movement-prevention.md | RESOLVED (301.18.h) | A swap is blocked by an effect that prevents moving |
 | 5 | 05-swap-vs-retarget.md | CONSENSUS (rulebook correction on timing, 303.2.a.4.3.2.2) | A swap gives no retarget by itself; re-selecting a target is immediate, not at judgement |
-| 6 | 06-covering-fire-retarget.md | ESCALATE (rulebook silent) | Whether a redirected attack triggers again is not settled; question for the head judge |
+| 6 | 06-covering-fire-retarget.md | HEAD-JUDGE (principle from FAQ F-18) | A redirected attack does not trigger "when attacks" again |
 | 7 | 07-mr-negative-enemy-owned-cards.md | RESOLVED (301.4, card text) | The effect flips enemy-owned cards in the user's base |
 | 8 | (withheld) | WITHHELD | Reserved; not published until its contents are user-confirmed |
 | 9 | 09-effect-resolution-order.md | RESOLVED (304.1, 301.41, 303.2.a.6 and head judge rulings; 2 gaps listed) | Order of applying effects across several cards: no stack, queue, turn player first, trigger versus counter, change versus plus/minus, end of turn |
