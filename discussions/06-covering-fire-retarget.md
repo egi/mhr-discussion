@@ -1,6 +1,6 @@
 # 06 - BP01-033: does a retarget trigger "when your character attacks" again?
 
-**Status: ESCALATE (rulebook silent; question open for the head judge)**
+**Status: HEAD-JUDGE (principle from head judge FAQ entry F-18; not a ruling on this card by name)**
 
 > Source note: L<n> citations refer to a private chat export and cannot be re-checked by readers. This text is a paraphrase, and people appear by role only.
 
@@ -16,23 +16,24 @@ BP01-033 (yellow, Lv4, in BACK) triggers when one of your Avengers characters at
 | member | 30 Sep | L13479-13480 | To that member's knowledge a retarget does not trigger it again; it triggers when the attack is declared. |
 | member | 30 Sep | L13481-13482 | Countered: a retarget opens a new counter window, so if that is right the trigger should fire again. No reply. |
 
-Two members, one each way. The thread moved on.
+Two members, one each way, at the time. The "fires again" reading is superseded by the head judge's later answer below.
 
 ## What the head judge said
 
-Nothing about this card or case. Related statements:
+In the head judge's published FAQ (entry F-18), asked whether "when this card attacks" effects trigger again after a retarget, the answer is no: they trigger when the attack is declared, and a retarget only repeats choosing the target (CR 303.2.a.4.3.1.6), so they do not trigger again. The FAQ's own example is a different Character, one that gives -2000 when it attacks and does not give a second -2000 after retargeting.
+
+The basis here is that principle. BP01-033 falls under it because it is also a "when this character attacks" trigger. This is not a ruling on BP01-033 by name.
+
+Earlier related statements point the same way:
 
 - 24 Sep (L9955-9961): an "attacks" trigger cannot be played after both players pass and the attack resolves, because the trigger runs when the attack is declared.
 - 6 Oct (L17571-17572): not attacking means never declaring; failing to attack means declared but failed. An attack is declared once, and a failed one still counts as declared.
 
 ## Verdict
 
-Authority tier: none; this is ESCALATE and stays open. The question is not settled. The rulebook is silent on whether returning to the Select Target Step fires "attacks" triggers again. Two readings are available and neither is established:
+Authority tier: HEAD-JUDGE. Outcome: NO re-fire. A retarget returns the attacker to selecting an Attack Target (303.2.a.4.3.1.6, 303.2.a.4.3.2.2) and is not a new declaration, so BP01-033 does not trigger a second time for the same attack.
 
-- Fires once: an attack is declared once (303.2.a.4.4, 303.2.a.4.5, 301.50), and the head judge's declare-time principle points that way.
-- Fires again: "attacks" triggers are resolved in the Select Target Step (303.2.a.4.3.1.1, 303.2.a.4.3.1.2), and a retarget returns to that very step to choose a target again (303.2.a.4.3.2.2).
-
-One earlier member belief, that a retarget always opens a new counter window, predates the 24 Sep update; discussion 05 shows the rulebook does lead to a new counter step after reselection, but that does not by itself create a new declaration. Suggested question for the head judge: if an attack goes back to the Select Target Step and chooses a new target, does "When your character attacks" trigger again?
+The reading "fires again" (triggers resolve in the Select Target Step, and a retarget returns to it) is superseded. A new Counter Step after the reselection does not by itself create a new declaration; discussion 05 covers the Counter Step.
 
 ## Rulebook check
 
@@ -44,4 +45,4 @@ One earlier member belief, that a retarget always opens a new counter window, pr
 
 ## Scripts and engine
 
-BP01-033 is not scripted. Until the head judge rules, the engine must treat the retrigger question as open and not encode either reading as settled.
+BP01-033 is scripted. The engine does not fire its "attacks" trigger again after a retarget, following the ruling above.
