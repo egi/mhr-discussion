@@ -66,14 +66,14 @@
     "id": {
       "title": "Batas counter call dalam satu Counter Phase",
       "question": "Berapa kali seorang pemain boleh melakukan counter call dalam satu Counter Phase?",
-      "situation": "Sekarang giliran pemain giliran dan Counter Phase sudah dimulai. Lawan memegang dua kartu Supreme Watcher Captain America (SD03-001) di tangan, dan area BACK serta WING kedua miliknya kosong.",
+      "situation": "Sekarang giliran pemain yang jalan dan Counter Phase sudah dimulai. Lawan memegang dua kartu Supreme Watcher Captain America (SD03-001) di tangan, dan area BACK serta WING kedua miliknya kosong.",
       "answer": "Setiap pemain boleh melakukan satu counter call di Battle Phase dan satu di Counter Phase. Counter call kedua di Counter Phase yang sama tidak diperbolehkan.",
-      "verdict": "Ditolak: counter call pertama diterima, counter call kedua di Counter Phase yang sama ditolak.",
+      "verdict": "Tidak sah: counter call pertama diterima, counter call kedua di Counter Phase yang sama ditolak.",
       "steps": [
         "Pemain giliran mengakhiri Action Phase.",
         "Pemain giliran mengakhiri Battle Phase, sehingga Counter Phase dimulai.",
         "Lawan melakukan counter call Supreme Watcher Captain America (SD03-001) ke BACK, dengan me-retreat satu kartu sebagai biayanya.",
-        "Pemain giliran melewatkan (pass).",
+        "Pemain giliran lewat (pass).",
         "Lawan mencoba melakukan counter call Supreme Watcher Captain America kedua ke area WING kedua."
       ]
     }

@@ -1,0 +1,125 @@
+{
+  "key": "09",
+  "discussion": "09",
+  "tier": "RESOLVED",
+  "basis": [
+    "rulebook"
+  ],
+  "ruleKeys": [
+    "304.1.g"
+  ],
+  "cards": [
+    "BP01-001",
+    "EB01-006",
+    "SD02-013",
+    "SD01-013"
+  ],
+  "board": {
+    "turnNumber": 3,
+    "phase": "action",
+    "activePlayerId": "p0",
+    "deckFill": 0,
+    "placements": [
+      {
+        "player": "p0",
+        "zone": "FRONT",
+        "cardNo": "SD02-013"
+      },
+      {
+        "player": "p0",
+        "zone": "WING",
+        "cardNo": "SD02-013",
+        "slot": "wing-0"
+      },
+      {
+        "player": "p0",
+        "zone": "WING",
+        "cardNo": "SD02-013",
+        "slot": "wing-1"
+      },
+      {
+        "player": "p0",
+        "zone": "HAND",
+        "cardNo": "BP01-001"
+      },
+      {
+        "player": "p1",
+        "zone": "FRONT",
+        "cardNo": "EB01-006"
+      },
+      {
+        "player": "p1",
+        "zone": "WING",
+        "cardNo": "SD01-013",
+        "slot": "wing-0"
+      },
+      {
+        "player": "p1",
+        "zone": "WING",
+        "cardNo": "SD01-013",
+        "slot": "wing-1"
+      }
+    ]
+  },
+  "text": {
+    "en": {
+      "title": "The turn player's effect resolves before the opponent's",
+      "question": "Both players have an effect that triggers at the same moment. Whose effect resolves first?",
+      "situation": "The turn player holds Antimatter Iron Man (BP01-001) and can retreat three Characters to call it. The opponent has Super Strike Hulk (EB01-006) in FRONT, which triggers when an opposing Lv6 Character enters the field. Calling Iron Man therefore triggers an effect for each player at the same time.",
+      "answer": "The turn player's effect resolves first, then the opponent's (304.1.g).",
+      "verdict": "Legal: the first effect in the log is Iron Man's (BP01-001), followed by the opponent's EB01-006.",
+      "steps": [
+        "The turn player calls Antimatter Iron Man from hand into BACK, retreating the FRONT and both WING Characters as the cost.",
+        "The turn player picks the Character that Iron Man's effect prunes. Then check the order of the effects in the log: Iron Man's effect comes first, EB01-006's second."
+      ]
+    },
+    "id": {
+      "title": "Efek pemain yang jalan resolve lebih dulu daripada efek lawan",
+      "question": "Kedua pemain punya efek yang terpicu di saat yang sama. Efek siapa yang resolve lebih dulu?",
+      "situation": "Pemain yang jalan memegang Antimatter Iron Man (BP01-001) dan bisa me-retreat tiga Character untuk memanggilnya. Lawan punya Super Strike Hulk (EB01-006) di FRONT, yang terpicu saat Character Lv6 lawan masuk ke field. Jadi memanggil Iron Man memicu satu efek untuk masing-masing pemain di saat yang sama.",
+      "answer": "Efek pemain yang jalan resolve lebih dulu, baru efek lawan (304.1.g).",
+      "verdict": "Sah: efek pertama di log adalah efek Iron Man (BP01-001), lalu efek EB01-006 milik lawan.",
+      "steps": [
+        "Pemain yang jalan memanggil Antimatter Iron Man dari tangan ke BACK, dengan me-retreat Character di FRONT dan kedua WING sebagai biaya.",
+        "Pemain yang jalan memilih Character yang di-prune oleh efek Iron Man. Lalu periksa urutan efek di log: efek Iron Man di urutan pertama, efek EB01-006 di urutan kedua."
+      ]
+    }
+  },
+  "line": [
+    {
+      "kind": "act",
+      "action": {
+        "kind": "structural",
+        "action": {
+          "kind": "call",
+          "player": "p0",
+          "iid": 4,
+          "to": "back",
+          "retreat": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "hintShown": false
+    },
+    {
+      "kind": "resolve",
+      "picks": [
+        6
+      ]
+    }
+  ],
+  "expected": {
+    "verdict": "legal",
+    "ruleKey": "304.1.g",
+    "result": [
+      {
+        "check": "order",
+        "first": "BP01-001",
+        "then": "EB01-006"
+      }
+    ]
+  }
+}
