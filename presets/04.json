@@ -7,7 +7,7 @@
   ],
   "ruleKeys": [
     "301.18.h",
-    "301.18.d"
+    "301.18.f"
   ],
   "cards": [
     "BP01-050",
@@ -60,7 +60,7 @@
       "title": "A swap against an effect that stops a character moving",
       "question": "The opponent's only Character was chosen by an effect that stops it from moving this turn. Can the opponent swap it out anyway?",
       "situation": "The turn player has Hero File Hulk (SD01-013) in FRONT and holds Superconductive Charge Thor (BP01-050). The opponent has one Character, Supreme Watcher Captain America (SD03-001), in FRONT, two face-down cards in BASE to pay a cost, and Follow Shadow New Black Panther (BP01-061) in hand.",
-      "answer": "No. A swap with a card that is on the field treats that card as moving, and a swap that would move a card cannot be resolved while an effect prevents that card from moving (301.18.d, 301.18.h). The protection covers only the chosen Character and only for that turn.",
+      "answer": "No. A swap with a card that is on the field treats that card as moving, and a swap that would move a card cannot be resolved while an effect prevents that card from moving (301.18.f, 301.18.h). The protection covers only the chosen Character and only for that turn.",
       "verdict": "Illegal: the swap is refused because it would move the protected Character.",
       "steps": [
         "The turn player calls Superconductive Charge Thor into the first WING area; its trigger stops the opponent's only Character from moving this turn.",
@@ -73,7 +73,7 @@
       "title": "Swap terhadap efek yang mencegah Character bergerak",
       "question": "Satu-satunya Character lawan sudah dipilih oleh efek yang mencegahnya bergerak di giliran ini. Apakah lawan tetap bisa men-swap Character itu keluar?",
       "situation": "Pemain yang jalan punya Hero File Hulk (SD01-013) di FRONT dan memegang Superconductive Charge Thor (BP01-050). Lawan punya satu Character, Supreme Watcher Captain America (SD03-001), di FRONT, dua kartu tertutup di BASE untuk membayar biaya, dan Follow Shadow New Black Panther (BP01-061) di tangan.",
-      "answer": "Tidak. Swap dengan kartu yang ada di field menganggap kartu itu bergerak, dan swap yang akan menggerakkan sebuah kartu tidak bisa resolve selama ada efek yang mencegah kartu itu bergerak (301.18.d, 301.18.h). Perlindungan ini hanya berlaku untuk Character yang dipilih dan hanya di giliran itu.",
+      "answer": "Tidak. Swap dengan kartu yang ada di field menganggap kartu itu bergerak, dan swap yang akan menggerakkan sebuah kartu tidak bisa resolve selama ada efek yang mencegah kartu itu bergerak (301.18.f, 301.18.h). Perlindungan ini hanya berlaku untuk Character yang dipilih dan hanya di giliran itu.",
       "verdict": "Tidak sah: swap ditolak karena akan menggerakkan Character yang sedang dilindungi.",
       "steps": [
         "Pemain yang jalan memanggil Superconductive Charge Thor ke area WING pertama; trigger-nya mencegah satu-satunya Character lawan bergerak di giliran ini.",
