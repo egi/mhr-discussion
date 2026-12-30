@@ -280,6 +280,10 @@ function checkExpected(rec, cards, keys, add, file) {
       if (!inCards(c.attacker) || !inCards(c.target)) {
         add('DISPUTE_RESULT_BAD', file, `${at}: an attack-target check needs attacker and target (in cards)`);
       }
+    } else if (c.check === 'order') {
+      if (!inCards(c.first) || !inCards(c.then) || c.first === c.then) {
+        add('DISPUTE_RESULT_BAD', file, `${at}: an order check needs two different cards (in cards): first and then`);
+      }
     } else {
       add('DISPUTE_RESULT_BAD', file, `${at}: unknown check kind ${JSON.stringify(c.check)}`);
     }
@@ -419,6 +423,7 @@ export function selfTestCases() {
     ['DISPUTE_CARD_TEXT', rec('01.json', (r) => { r.text.en.answer = 'TRIG【FIELD】: When this card enters the field'; }), 'DISPUTE_CARD_TEXT'],
     ['DISPUTE_RESULT_MISSING', rec('03.json', (r) => { delete r.expected.result; }), 'DISPUTE_RESULT_MISSING'],
     ['DISPUTE_RESULT_BAD', rec('01.json', (r) => { r.expected.result = [{ check: 'fired', cardNo: 'BP01-001', times: 1 }]; }), 'DISPUTE_RESULT_BAD'],
+    ['DISPUTE_RESULT_BAD (order card outside cards)', rec('03.json', (r) => { r.expected.result = [{ check: 'order', first: 'BP01-001', then: 'BP01-099' }]; }), 'DISPUTE_RESULT_BAD'],
     ['DISPUTE_SWITCH_READINGS', rec('10-3.json', (r) => { r.readings[1].reading = 'A'; }), 'DISPUTE_SWITCH_READINGS'],
     ['DISPUTE_NO_LOCATOR', rec('13-2.json', (r) => { delete r.disputedStep; }), 'DISPUTE_NO_LOCATOR'],
     ['DISPUTE_BAD_LOCATOR', rec('13-2.json', (r) => { r.disputedStep = { kind: 'open-item', ruling: '10.3' }; }), 'DISPUTE_BAD_LOCATOR'],

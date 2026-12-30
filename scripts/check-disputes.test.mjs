@@ -101,6 +101,17 @@ describe('check-disputes', () => {
     expect(bad((r) => { r.expected.absent = ['BP01-001']; })).toContain('DISPUTE_RESULT_BAD');
   });
 
+  it('an order check: accepted with two different cards in cards, refused otherwise', () => {
+    const order = (first, then, cards = ['BP01-001', 'EB01-006']) =>
+      codes(withRecord('03.json', (r) => { r.cards = cards; r.expected.result = [{ check: 'order', first, then }]; }));
+    expect(order('BP01-001', 'EB01-006')).toEqual([]);
+    expect(order('BP01-001', 'BP01-099')).toContain('DISPUTE_RESULT_BAD');
+    expect(order('BP01-099', 'EB01-006')).toContain('DISPUTE_RESULT_BAD');
+    expect(order('BP01-001', 'BP01-001')).toContain('DISPUTE_RESULT_BAD');
+    expect(order('BP01-001', 5)).toContain('DISPUTE_RESULT_BAD');
+    expect(order('BP01-001', undefined)).toContain('DISPUTE_RESULT_BAD');
+  });
+
   it('DISPUTE_SWITCH_READINGS: the switch record needs exactly A and B from discussion 10', () => {
     expect(codes(withRecord('10-3.json', (r) => { r.readings[1].reading = 'A'; }))).toContain('DISPUTE_SWITCH_READINGS');
     expect(codes(withRecord('10-3.json', (r) => { r.readings.pop(); }))).toContain('DISPUTE_SWITCH_READINGS');
