@@ -120,7 +120,7 @@
     "id": {
       "title": "Apakah ada jeda sebelum target serangan dipilih?",
       "question": "Bisakah efek \"saat Character ini menyerang\" dipakai sebelum target dipilih, atau efek itu baru aktif setelah serangan dideklarasikan?",
-      "situation": "Pemain giliran akan menyerang dengan Hero File Falcon (SD03-013). Covering Fire War Machine (BP01-033) berada di BACK. Lawan punya Freedom Will Captain America (BP01-062) di FRONT dan Hero File Hulk (SD01-013) di WING.",
+      "situation": "Pemain yang jalan akan menyerang dengan Hero File Falcon (SD03-013). Covering Fire War Machine (BP01-033) berada di BACK. Lawan punya Freedom Will Captain America (BP01-062) di FRONT dan Hero File Hulk (SD01-013) di WING.",
       "readings": [
         "Tidak ada efek yang bisa dipakai sebelum target dipilih: trigger aktif saat deklarasi, setelah target dipilih.",
         "Ada jeda sebelum target dipilih, dan pada jeda itu efek \"saat Character ini menyerang\" sudah bisa dipakai."

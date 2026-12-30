@@ -75,9 +75,9 @@
     },
     "id": {
       "title": "Kedua trigger tetap resolve setelah kartu pertama di-prune",
-      "question": "Pemain giliran memanggil Antimatter Iron Man dan me-prune Pym Arrow Hawkeye milik lawan. Apakah trigger Hawkeye sendiri masih bisa resolve dan me-prune Iron Man?",
-      "situation": "Pemain giliran me-retreat tiga Character untuk memanggil Antimatter Iron Man (BP01-001) ke BACK. Lawan punya Pym Arrow Hawkeye (BP01-099) di BACK dan dua Hero File Hulk (SD01-013) di tangan, cukup untuk membayar discard milik Hawkeye.",
-      "answer": "Ya. Kedua trigger resolve, dimulai dari pemain giliran. Iron Man me-prune Hawkeye, lalu trigger Hawkeye tetap resolve sejauh yang bisa dilakukan, sehingga Iron Man ikut di-prune. Hanya discard yang menjadi biaya; prune adalah bagian dari efek.",
+      "question": "Pemain yang jalan memanggil Antimatter Iron Man dan me-prune Pym Arrow Hawkeye milik lawan. Apakah trigger Hawkeye sendiri masih bisa resolve dan me-prune Iron Man?",
+      "situation": "Pemain yang jalan me-retreat tiga Character untuk memanggil Antimatter Iron Man (BP01-001) ke BACK. Lawan punya Pym Arrow Hawkeye (BP01-099) di BACK dan dua Hero File Hulk (SD01-013) di tangan, cukup untuk membayar discard milik Hawkeye.",
+      "answer": "Ya. Kedua trigger resolve, dimulai dari pemain yang jalan. Iron Man me-prune Hawkeye, lalu trigger Hawkeye tetap resolve sejauh yang bisa dilakukan, sehingga Iron Man ikut di-prune. Hanya discard yang menjadi biaya; prune adalah bagian dari efek.",
       "verdict": "Sah: kedua efek resolve, dan Iron Man serta Hawkeye sama-sama berakhir di Void.",
       "steps": [
         "Panggil Antimatter Iron Man dari tangan ke BACK, dengan me-retreat Character di FRONT dan kedua WING sebagai biaya.",

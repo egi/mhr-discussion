@@ -125,11 +125,11 @@
     "id": {
       "title": "Retarget tidak memicu \"saat menyerang\" lagi",
       "question": "Setelah penyerang harus memilih target baru, apakah trigger \"saat Character-mu menyerang\" aktif untuk kedua kalinya? Papan ini memakai Covering Fire War Machine.",
-      "situation": "Pemain giliran menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013), sementara Covering Fire War Machine (BP01-033) berada di BACK. Lawan lalu memakai kemampuan COUNTER milik Freedom Will, yang memindahkannya dari BATTLE ke BASE. Target pertama tidak lagi sah, dan itu terjadi lewat kemampuan tersebut, bukan lewat counter call.",
+      "situation": "Pemain yang jalan menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013), sementara Covering Fire War Machine (BP01-033) berada di BACK. Lawan lalu memakai kemampuan COUNTER milik Freedom Will, yang memindahkannya dari BATTLE ke BASE. Target pertama tidak lagi sah, dan itu terjadi lewat kemampuan tersebut, bukan lewat counter call.",
       "answer": "Tidak. Trigger \"saat menyerang\" aktif ketika serangan dideklarasikan. Memilih target baru setelah target pertama tidak sah hanya mengulang pemilihan target; itu bukan deklarasi baru. Covering Fire tidak aktif lagi.",
       "verdict": "Sah: penyerang boleh memilih Hero File Hulk (SD01-013) sebagai target baru, Covering Fire sudah aktif satu kali, dan serangan kini mengarah ke target baru.",
       "steps": [
-        "Pemain giliran mendeklarasikan serangan dengan Character FRONT ke Character FRONT lawan.",
+        "Pemain yang jalan mendeklarasikan serangan dengan Character FRONT ke Character FRONT lawan.",
         "Trigger Covering Fire aktif satu kali; pilih Character lawan yang menerima pengurangan Power.",
         "Lawan mengaktifkan kemampuan COUNTER milik Freedom Will, memindahkannya keluar dari BATTLE, sehingga target pertama tidak lagi sah.",
         "Penyerang memilih target baru: Hero File Hulk milik lawan di area WING."

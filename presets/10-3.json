@@ -103,7 +103,7 @@
     "id": {
       "title": "Langkah yang hanya sebagian selesai sebelum \"Jika dilakukan\"",
       "question": "Ketika langkah sebelum klausa \"Jika dilakukan\" hanya sebagian selesai, apakah langkah sesudahnya tetap berjalan?",
-      "situation": "Pemain giliran memegang Hero Call Thor (SD01-005) dan Hero File Hulk (SD01-013) di tangan. BASE berisi satu kartu merah, sehingga ketika efek Thor meminta me-retreat 2 kartu dari BASE, hanya 1 dari 2 yang bisa di-retreat, dan penarikan kartu sesudahnya bergantung pada cara membaca langkah sebagian itu."
+      "situation": "Pemain yang jalan memegang Hero Call Thor (SD01-005) dan Hero File Hulk (SD01-013) di tangan. BASE berisi satu kartu merah, sehingga ketika efek Thor meminta me-retreat 2 kartu dari BASE, hanya 1 dari 2 yang bisa di-retreat, dan penarikan kartu sesudahnya bergantung pada cara membaca langkah sebagian itu."
     }
   },
   "readings": [

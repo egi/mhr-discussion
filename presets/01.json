@@ -70,10 +70,10 @@
       "answer": "Setiap pemain boleh melakukan satu counter call di Battle Phase dan satu di Counter Phase. Counter call kedua di Counter Phase yang sama tidak diperbolehkan.",
       "verdict": "Tidak sah: counter call pertama diterima, counter call kedua di Counter Phase yang sama ditolak.",
       "steps": [
-        "Pemain giliran mengakhiri Action Phase.",
-        "Pemain giliran mengakhiri Battle Phase, sehingga Counter Phase dimulai.",
+        "Pemain yang jalan mengakhiri Action Phase.",
+        "Pemain yang jalan mengakhiri Battle Phase, sehingga Counter Phase dimulai.",
         "Lawan melakukan counter call Supreme Watcher Captain America (SD03-001) ke BACK, dengan me-retreat satu kartu sebagai biayanya.",
-        "Pemain giliran lewat (pass).",
+        "Pemain yang jalan lewat (pass).",
         "Lawan mencoba melakukan counter call Supreme Watcher Captain America kedua ke area WING kedua."
       ]
     }

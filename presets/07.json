@@ -55,9 +55,9 @@
     "id": {
       "title": "Mr. Negative juga membalik kartu milik lawan di BASE-mu",
       "question": "Apakah flip dari Spider-Archenemy Mr. Negative mengenai kartu di BASE-mu yang dimiliki lawan?",
-      "situation": "Pemain giliran memegang Spider-Archenemy Mr. Negative (SP01-061) di tangan. BASE-nya berisi Antimatter Iron Man (BP01-001) tertutup yang dimiliki lawan, dan Pym Arrow Hawkeye (BP01-099) terbuka.",
+      "situation": "Pemain yang jalan memegang Spider-Archenemy Mr. Negative (SP01-061) di tangan. BASE-nya berisi Antimatter Iron Man (BP01-001) tertutup yang dimiliki lawan, dan Pym Arrow Hawkeye (BP01-099) terbuka.",
       "answer": "Ya. Efeknya membalik kartu-mu di BASE, dan sebuah kartu adalah milikmu selama berada di field-mu, siapa pun pemiliknya. Kartu milik lawan ikut terbalik, dan pemiliknya tetap sama.",
-      "verdict": "Sah: Antimatter Iron Man menjadi terbuka dan tetap di BASE pemain giliran, dimiliki lawan. Pym Arrow Hawkeye menjadi tertutup, dan triggernya tidak aktif.",
+      "verdict": "Sah: Antimatter Iron Man menjadi terbuka dan tetap di BASE pemain yang jalan, dimiliki lawan. Pym Arrow Hawkeye menjadi tertutup, dan triggernya tidak aktif.",
       "steps": [
         "Aktifkan Spider-Archenemy Mr. Negative (SP01-061) dari tangan; efeknya membalik semua kartu di BASE-mu."
       ]

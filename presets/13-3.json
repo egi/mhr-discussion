@@ -120,7 +120,7 @@
     "id": {
       "title": "Apakah retarget membuka Counter Step baru?",
       "question": "Setelah target pertama tidak sah dan penyerang memilih target baru, apakah kedua pemain mendapat Counter Step baru sebelum serangan dikonfirmasi?",
-      "situation": "Pemain giliran menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013). Lawan memakai kemampuan COUNTER milik Freedom Will untuk memindahkannya keluar dari BATTLE, sehingga target pertama tidak lagi sah, dan penyerang memilih Hero File Hulk (SD01-013) di WING sebagai gantinya. Target menjadi tidak sah lewat kemampuan itu, bukan lewat counter call.",
+      "situation": "Pemain yang jalan menyerang Character FRONT lawan, Freedom Will Captain America (BP01-062), dengan Hero File Falcon (SD03-013). Lawan memakai kemampuan COUNTER milik Freedom Will untuk memindahkannya keluar dari BATTLE, sehingga target pertama tidak lagi sah, dan penyerang memilih Hero File Hulk (SD01-013) di WING sebagai gantinya. Target menjadi tidak sah lewat kemampuan itu, bukan lewat counter call.",
       "readings": [
         "Retarget menjalankan Counter Step baru, lawan lebih dulu, sebelum serangan dikonfirmasi.",
         "Retarget langsung lanjut ke konfirmasi; Counter Step yang sudah berjalan tidak diulang."
