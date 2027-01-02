@@ -76,6 +76,7 @@ export const EffectFilterSchema = z.strictObject({
   rMin: z.number().int().nonnegative().optional(),
   anyOf: z.array(EffectFilterRef).readonly().optional(),
   currentPower: z.literal(true).optional(),
+  currentLevel: z.literal(true).optional(),
 });
 
 export const EffectTargetSchema = z.discriminatedUnion('kind', [
@@ -328,6 +329,7 @@ export const TriggerSubjectFilterSchema = z.strictObject({
   levelAtLeast: z.number().int().min(0).optional(),
   levelAtMost: z.number().int().min(0).optional(),
   effectiveLevel: z.number().int().min(0).optional(),
+  currentLevel: z.literal(true).optional(),
   lane: z.enum(['FRONT', 'WING', 'BACK']).optional(),
   turn: z.enum(['own', 'opponent']).optional(),
   causeSide: z.enum(['own', 'opponent']).optional(),

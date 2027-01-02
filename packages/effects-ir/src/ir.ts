@@ -208,6 +208,13 @@ export type TriggerSubjectFilter = {
    * silent on an effective Lv). Append-only: left out when unused.
    */
   readonly effectiveLevel?: number | undefined;
+  /**
+   * `level`, `levelAtLeast` and `levelAtMost` compare the subject's current Lv at the event (the
+   * printed Lv as changed by effects) instead of the printed Lv. USER-DECISION 2027-01-01,
+   * provisional: plain "Lv" means the current Lv, the printed Lv only where the text says
+   * "original" (CR 301.6.a). `effectiveLevel` keeps its meaning. Append-only: left out when unused.
+   */
+  readonly currentLevel?: true | undefined;
   readonly lane?: 'FRONT' | 'WING' | 'BACK' | undefined;
   /**
    * Fires only while the card carrying the script belongs to the active player (`'own'`) or to
@@ -483,6 +490,15 @@ export type EffectFilter = {
    * where the printed value is meant). Append-only: left out when unused.
    */
   readonly currentPower?: true | undefined;
+  /**
+   * `lvMin`, `lvMax`, `lvBy` and `lvSameAsRevealed` compare the candidate's current Lv, as changed
+   * by effects, instead of the printed Lv. USER-DECISION 2027-01-01, provisional: plain "Lv" means
+   * the current Lv, the printed Lv only where the text says "original" (CR 301.6.a); cards that
+   * print "original" keep the printed Lv. `equalLvAcrossSides` also compares the current Lvs on
+   * both sides. `lvOffsetFromSelected` is not affected: it already reads the current Lv.
+   * Append-only: left out when unused.
+   */
+  readonly currentLevel?: true | undefined;
 };
 
 /**
@@ -953,6 +969,7 @@ export const EFFECT_FILTER_FACETS = [
   'rMin',
   'anyOf',
   'currentPower',
+  'currentLevel',
 ] as const satisfies readonly (keyof EffectFilter)[];
 
 const everyFacetListed: [

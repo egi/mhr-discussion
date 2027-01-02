@@ -596,6 +596,7 @@ describe('the appended conditions, targets, facets, scale sources and restrictio
       rMin: 2,
       anyOf: [{ ...NO_FILTER, nameIncludes: 'GWEN' }, { ...NO_FILTER, nameIncludes: 'GHOST' }],
       currentPower: true,
+      currentLevel: true,
     };
     for (const facet of EFFECT_FILTER_FACETS) {
       expect(() => EffectIRSchema.parse(named({ [facet]: FACETS[facet] })), facet).not.toThrow();
@@ -821,6 +822,45 @@ describe('the currentPower filter facet', () => {
 
   it('leaves the key out of an IR that does not use it', () => {
     expect(JSON.stringify(EffectIRSchema.parse(filtered({})))).not.toContain('currentPower');
+  });
+});
+
+describe('the currentLevel filter facet', () => {
+  const filtered = (extra: Record<string, unknown>): unknown =>
+    wrap({ kind: 'retreat', target: { ...OPPONENT_BATTLE, filter: { ...NO_FILTER, lvMax: 3, ...extra } } });
+
+  it('is the last listed facet', () => {
+    expect(EFFECT_FILTER_FACETS.indexOf('currentLevel')).toBeGreaterThan(EFFECT_FILTER_FACETS.indexOf('currentPower'));
+  });
+
+  it('accepts true and rejects any other value', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(filtered({ currentLevel: true })))).toContain('"currentLevel":true');
+    expect(EffectIRSchema.safeParse(filtered({ currentLevel: false })).success).toBe(false);
+    expect(EffectIRSchema.safeParse(filtered({ currentLevel: 1 })).success).toBe(false);
+    expect(EffectIRSchema.safeParse(filtered({ currentLevel: 'yes' })).success).toBe(false);
+  });
+
+  it('leaves the key out of an IR that does not use it', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(filtered({})))).not.toContain('currentLevel');
+  });
+});
+
+describe('the currentLevel subject filter key', () => {
+  const withSubject = (subject: unknown): unknown => ({
+    ...(wrap(DRAW_ONE) as Record<string, unknown>),
+    trigger: { event: 'enters-field', area: 'FIELD', subject },
+  });
+
+  it('accepts true and rejects any other value', () => {
+    const parsed = EffectIRSchema.safeParse(withSubject({ levelAtMost: 3, currentLevel: true }));
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.trigger?.subject).toEqual({ levelAtMost: 3, currentLevel: true });
+    expect(EffectIRSchema.safeParse(withSubject({ levelAtMost: 3, currentLevel: false })).success).toBe(false);
+    expect(EffectIRSchema.safeParse(withSubject({ levelAtMost: 3, currentLevel: 1 })).success).toBe(false);
+  });
+
+  it('leaves the key out of an IR that does not use it', () => {
+    expect(JSON.stringify(EffectIRSchema.parse(withSubject({ levelAtMost: 3 })))).not.toContain('currentLevel');
   });
 });
 
